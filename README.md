@@ -43,6 +43,7 @@ cd skill-issue
 | [`resolve-issue`](skills/claude/resolve-issue/SKILL.md) | One issue to review-ready PR in a worktree; never merges. Bounces an oversized issue to /blitz. |
 | [`patchcue-resolve-issue`](skills/claude/patchcue-resolve-issue/SKILL.md) | PatchCue worker workflow for Claude Code; same marked plan/outcome protocol as the Codex `resolve-issue` skill. |
 | [`simplify-sweep`](skills/claude/simplify-sweep/SKILL.md) | Batch-clean a pushed commit range via headless Sonnet /simplify per area; orchestrator reviews and commits. |
+| [`worth`](skills/claude/worth/SKILL.md) | Judge whether a post, article, repo, or pasted text applies to your own rules and active projects. |
 
 Claude skills remain available for Claude Code. Codex uses the separate
 `skills/codex/` tree so tool names and workflow assumptions stay runtime-native.

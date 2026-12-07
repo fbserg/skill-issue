@@ -4,6 +4,9 @@ All notable changes to this project will be documented here.
 
 ## Unreleased
 
+- Added Claude `worth`: reads a post, article, repo, or pasted text and judges
+  whether it applies to your global rules and recently active projects.
+
 - Deleted `epic-plan` (Claude and Codex), `SCHEMA.md`, and the last `epic-run`
   notes. Claude `blitz` and Codex `issue` now split oversized work into native
   GitHub sub-issues, one fresh context and one disjoint file set each, and

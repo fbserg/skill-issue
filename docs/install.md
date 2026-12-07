@@ -32,6 +32,7 @@ ln -sfn "$PWD/skills/claude/deep-research"   ~/.claude/skills/deep-research
 ln -sfn "$PWD/skills/claude/resolve-issue"   ~/.claude/skills/resolve-issue
 ln -sfn "$PWD/skills/claude/patchcue-resolve-issue" ~/.claude/skills/patchcue-resolve-issue
 ln -sfn "$PWD/skills/claude/simplify-sweep"  ~/.claude/skills/simplify-sweep
+ln -sfn "$PWD/skills/claude/worth"           ~/.claude/skills/worth
 ```
 
 ### Shared (Claude)
@@ -97,6 +98,7 @@ rm ~/.claude/skills/adversary ~/.claude/skills/blitz
 rm ~/.claude/skills/deep-research
 rm ~/.claude/skills/resolve-issue
 rm ~/.claude/skills/simplify-sweep
+rm ~/.claude/skills/worth
 
 # Remove shared skill symlinks (installed for Claude)
 rm ~/.claude/skills/zero
