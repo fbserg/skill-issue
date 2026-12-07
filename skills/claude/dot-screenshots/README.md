@@ -1,11 +1,11 @@
 # Dot screenshots
 
-The micro1 Daily Activity Log asks for 3–4 screenshots of your Dot work per hour. Taking them by hand breaks your focus, and forgetting them costs you the report. These two pieces take the screenshots while you work and get them ready for upload.
+The micro1 Daily Activity Log asks for 3–4 screenshots of your Dot work per hour. Taking them by hand breaks your focus, and forgetting them costs you the report. This folder takes the screenshots while you work and gets them ready for upload.
 
 ## What it does
 
-- `dot-shots.lua` (Hammerspoon) takes one full-screen screenshot per 10 minutes of Dot use. A minute counts only while ChatGPT is in front and you have typed or moved the mouse in the last two minutes. Shots stay on your Mac in `~/Pictures/Dot/<date>/`.
-- The `dot-screenshots` skill removes the shots the report would reject anyway: no Dot work on screen, workspace or settings screens, the wrong day, and duplicates. It then trims to the count Dot asks for, spread evenly across the day.
+- `dot-shots.lua` runs in Hammerspoon and takes one full-screen screenshot per 10 minutes of Dot use. A minute counts only while ChatGPT (the app, or a chatgpt.com tab in Chrome) is in front and you have typed or moved the mouse in the last two minutes. Shots stay on your Mac in `~/Pictures/Dot/<date>/`.
+- The `/dot-screenshots` skill for Claude Code removes the shots the report would reject anyway: no Dot work on screen, workspace or settings screens, the wrong day, and duplicates. It then trims to the count Dot asks for, spread evenly across the day.
 
 ## What it does not do
 
@@ -14,12 +14,66 @@ The micro1 Daily Activity Log asks for 3–4 screenshots of your Dot work per ho
 - It does not add time. The report measures Dot time from its own records, and these shots do not change that.
 - It sends nothing anywhere. You choose what to upload.
 
+## Requirements
+
+- A Mac
+- [Hammerspoon](https://www.hammerspoon.org), free
+- [Claude Code](https://claude.com/claude-code), for the cleanup skill only. The screenshots work without it.
+
 ## Install
 
-1. `brew install --cask hammerspoon`, then open Hammerspoon.
-2. Link or copy `dot-shots.lua` to `~/.hammerspoon/dot-shots.lua`.
-3. Add `dotShots = require("dot-shots")` to `~/.hammerspoon/init.lua` and reload the config.
-4. Turn on Hammerspoon under System Settings > Privacy & Security > Screen Recording. If you use Dot in Chrome, allow Hammerspoon to control Chrome when macOS asks.
-5. Save your copy of the micro1 reporting skill as `~/Pictures/Dot/reporting-skill.md`. The skill checks screenshots against its rules.
+1. Get the files:
 
-At the end of the day, run `/dot-screenshots <your job title> <count Dot asked for>`, then upload the shots left in that day's folder.
+   ```bash
+   git clone https://github.com/fbserg/skill-issue ~/skill-issue
+   ```
+
+2. Install Hammerspoon and open it once:
+
+   ```bash
+   brew install --cask hammerspoon
+   open -a Hammerspoon
+   ```
+
+3. Load the screenshot module:
+
+   ```bash
+   mkdir -p ~/.hammerspoon
+   ln -sfn ~/skill-issue/skills/claude/dot-screenshots/dot-shots.lua ~/.hammerspoon/dot-shots.lua
+   echo 'dotShots = require("dot-shots")' >> ~/.hammerspoon/init.lua
+   ```
+
+   Then choose **Reload Config** from the Hammerspoon menu-bar icon.
+
+4. Allow screen capture. Turn on Hammerspoon under System Settings > Privacy & Security > Screen Recording, then reload the config again. If you use Dot in Chrome, allow Hammerspoon to control Chrome when macOS asks.
+
+5. Install the cleanup skill:
+
+   ```bash
+   mkdir -p ~/.claude/skills
+   ln -sfn ~/skill-issue/skills/claude/dot-screenshots ~/.claude/skills/dot-screenshots
+   ```
+
+6. Save your copy of the micro1 reporting skill (its `SKILL.md`) as `~/Pictures/Dot/reporting-skill.md`. The cleanup skill checks screenshots against its rules.
+
+### Check it works
+
+The menu bar shows **Dot**. After 10 minutes of work in Dot it reads `Dot 10m · 1📸`, and the shot is in today's folder. Click the item to open the folder. If you get an alert about Screen Recording, step 4 is not done yet.
+
+## Daily use
+
+1. Work in Dot as usual. Leave Hammerspoon running.
+2. Run `/dailyreport` in Dot. When it asks for activity screenshots ("attach 9–12"), note the upper number.
+3. In Claude Code, run `/dot-screenshots <your job title> <that number>`, for example `/dot-screenshots Business Systems Developer 12`.
+4. Upload the shots left in `~/Pictures/Dot/<date>/`. The workspace screenshot Dot asks for first is separate. Take it by hand with the workspace picker open.
+
+Removed shots go to the macOS Trash, so you can put one back.
+
+## Settings
+
+The top of `dot-shots.lua` holds the interval (`every`, in seconds), the idle cut-off and the save folder. Edit them and reload the Hammerspoon config.
+
+## Update and uninstall
+
+- Update: `git -C ~/skill-issue pull`, then reload the Hammerspoon config.
+- Uninstall: delete the `require("dot-shots")` line from `~/.hammerspoon/init.lua`, then remove `~/.hammerspoon/dot-shots.lua` and `~/.claude/skills/dot-screenshots`. Your screenshots stay in `~/Pictures/Dot`.
