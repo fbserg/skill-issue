@@ -64,7 +64,7 @@ BUILTIN_SLASH_COMMANDS = {"config", "simplify", "help", "clear"}
 # ~/.claude/commands/*.md files, not skill-issue skills) and so can't be
 # checked against a local SKILL.md. Documented here instead of silently
 # allowlisted so the exception is visible.
-EXTERNAL_COMMANDS = {"codex-go", "grill-me"}  # ~/.claude/commands/codex-go.md and the grill-me plugin skill, both unversioned here
+EXTERNAL_COMMANDS = {"codex-go", "grill-me", "dailyreport"}  # ~/.claude/commands/codex-go.md and the grill-me plugin skill, both unversioned here, and micro1 Dot's report command
 
 
 def scan_files() -> list[Path]:
