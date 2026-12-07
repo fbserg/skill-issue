@@ -38,9 +38,10 @@ cd skill-issue
 | Skill | Description |
 |---|---|
 | [`adversary`](skills/claude/adversary/SKILL.md) | Cross-model red-team: sends a plan or diff to Codex (GPT) for an adversarial pass before committing. |
-| [`blitz`](skills/claude/blitz/SKILL.md) | Lightweight executor for ad-hoc lanes: parallel worktrees, no pipeline ceremony. Owns all batches, filed or not. Splits oversized work into sub-issues first. |
+| [`blitz`](skills/claude/blitz/SKILL.md) | Lightweight executor for ad-hoc lanes: parallel worktrees, no pipeline ceremony. Owns all batches, filed or not. |
+| [`split`](skills/claude/split/SKILL.md) | Investigates a big task and files it as sub-issues, one fresh context and one disjoint file set each. Writes no code. |
 | [`deep-research`](skills/claude/deep-research/SKILL.md) | Opus-planned multi-source research with disconfirmation lens, GRADE evidence tiers, and a saturation loop. |
-| [`resolve-issue`](skills/claude/resolve-issue/SKILL.md) | One issue to review-ready PR in a worktree; never merges. Bounces an oversized issue to /blitz. |
+| [`resolve-issue`](skills/claude/resolve-issue/SKILL.md) | One issue to review-ready PR in a worktree; never merges. Bounces an oversized issue to /split. |
 | [`patchcue-resolve-issue`](skills/claude/patchcue-resolve-issue/SKILL.md) | PatchCue worker workflow for Claude Code; same marked plan/outcome protocol as the Codex `resolve-issue` skill. |
 | [`simplify-sweep`](skills/claude/simplify-sweep/SKILL.md) | Batch-clean a pushed commit range via headless Sonnet /simplify per area; orchestrator reviews and commits. |
 | [`worth`](skills/claude/worth/SKILL.md) | Judge whether a post, article, repo, or pasted text applies to your own rules and active projects. |
@@ -62,7 +63,7 @@ Claude skills remain available for Claude Code. Codex uses the separate
 | A rough idea (no issue yet) | Ask the agent to file it, then `/resolve-issue <N>` |
 | Multiple issues | `/blitz 42 43 44` — parallel lanes |
 | Ad-hoc lanes, nothing filed | `/blitz` — parallel worktrees, no issue required |
-| Work too big for one session | `/blitz <topic>` — splits it into sub-issues, then runs them as parallel lanes |
+| Work too big for one session | `/split <topic>` → `/blitz <sub-issue numbers>` |
 
 Claiming (assign yourself), plan-comment-before-branch, and PR-only delivery are built in — you never merge your own PR.
 

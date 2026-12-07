@@ -22,4 +22,4 @@ a product decision.
 
 ## Known limitations
 
-- Skills are prompt files read by LLMs. Adversarial content in GitHub issues, PR bodies, or file content could potentially influence model behavior. Keep this in mind when running `/resolve-issue` or `/blitz` on repos with untrusted content in issues.
+- Skills are prompt files read by LLMs. Adversarial content in GitHub issues, PR bodies, or file content could potentially influence model behavior. Keep this in mind when running `/resolve-issue` or `/split` on repos with untrusted content in issues.

@@ -20,12 +20,13 @@ git and is never treated as a lane file. Re-running with nothing pending is
 a no-op (exit 0); a lane file that doesn't parse as dated entries is a hard
 error naming the file — never a partial or silently-skipped merge.
 
-## 2026-12-07 — epic-plan deleted; blitz and issue split oversized work
+## 2026-12-07 — epic-plan deleted; a short split skill replaces it
 
 **Decision:** Delete `epic-plan` for Claude and Codex, `SCHEMA.md`, and the
 remaining `epic-run` notes. This supersedes the planner entry in the 2026-07-10
-lineup ruling and the 2026-11-03 shrink. Claude `blitz` and Codex `issue` split
-work too big for one session into a tracker with native GitHub sub-issues. Each
+lineup ruling and the 2026-11-03 shrink. Claude `split` (17 lines) and Codex
+`issue` break work too big for one session into a tracker with native GitHub
+sub-issues. `split` keeps a planning trigger that stops before any code. Each
 sub-issue fits one fresh context and owns files no sibling touches, so the
 lanes run in parallel.
 

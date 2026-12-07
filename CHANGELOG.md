@@ -8,9 +8,9 @@ All notable changes to this project will be documented here.
   whether it applies to your global rules and recently active projects.
 
 - Deleted `epic-plan` (Claude and Codex), `SCHEMA.md`, and the last `epic-run`
-  notes. Claude `blitz` and Codex `issue` now split oversized work into native
-  GitHub sub-issues, one fresh context and one disjoint file set each, and
-  `resolve-issue` bounces oversized issues there.
+  notes. A short Claude `split` skill and Codex `issue` now break oversized work
+  into native GitHub sub-issues, one fresh context and one disjoint file set
+  each. `resolve-issue` bounces oversized issues there.
 
 - Removed the Codex `ww` skill and its install and routing references.
 

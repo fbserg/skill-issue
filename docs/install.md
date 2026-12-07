@@ -28,6 +28,7 @@ copies under `~/.claude/skills/`, `~/.codex/skills/`, or `~/.claude/agents/`.
 mkdir -p ~/.claude/skills
 ln -sfn "$PWD/skills/claude/adversary"       ~/.claude/skills/adversary
 ln -sfn "$PWD/skills/claude/blitz"           ~/.claude/skills/blitz
+ln -sfn "$PWD/skills/claude/split"           ~/.claude/skills/split
 ln -sfn "$PWD/skills/claude/deep-research"   ~/.claude/skills/deep-research
 ln -sfn "$PWD/skills/claude/resolve-issue"   ~/.claude/skills/resolve-issue
 ln -sfn "$PWD/skills/claude/patchcue-resolve-issue" ~/.claude/skills/patchcue-resolve-issue
@@ -95,7 +96,7 @@ Claude `simplify-sweep` workflow.
 ```bash
 # Remove Claude skill symlinks
 rm ~/.claude/skills/adversary ~/.claude/skills/blitz
-rm ~/.claude/skills/deep-research
+rm ~/.claude/skills/deep-research ~/.claude/skills/split
 rm ~/.claude/skills/resolve-issue
 rm ~/.claude/skills/simplify-sweep
 rm ~/.claude/skills/worth

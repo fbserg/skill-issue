@@ -1,19 +1,15 @@
 ---
 name: blitz
-description: Run a batch of lanes, filed issues or ad-hoc, in parallel worktrees. Splits oversized work into sub-issues first. One filed issue → /resolve-issue.
+description: Run a batch of lanes, filed issues or ad-hoc, in parallel worktrees. One filed issue → /resolve-issue. Work that still needs a breakdown → /split.
 ---
 
-Boundary: one filed issue → `/resolve-issue`. Any batch, filed or ad-hoc, runs
-here (DECISIONS.md 2026-08-07). A filed issue's lane card includes the issue
-number and its acceptance criteria.
+Boundary: one filed issue → `/resolve-issue`. Work that still needs a
+breakdown → `/split`. Any batch, filed or ad-hoc, runs here (DECISIONS.md
+2026-08-07). A filed issue's lane card includes the issue number and its
+acceptance criteria.
 
 You orchestrate and do not implement.
 
-- **Split oversized work first.** Work too big for one session becomes a
-  tracker issue with one sub-issue per lane (`gh issue create --parent
-  <tracker>`). Each sub-issue fits one fresh context and owns files no sibling
-  touches, so the lanes run in parallel. Mark only real dependencies
-  (`--blocked-by`).
 - **One lane per disjoint file set.** Run independent lanes in parallel
   worktrees. Serialize only real overlap. Put linked items (parent/follow-up,
   "after #N", same surface) in one lane or in sequential waves.
