@@ -20,7 +20,7 @@ Take one GitHub issue to a review-ready PR. Work solo in one git worktree on
 - Read the issue. If it has the `patchcue:running` label, record the run as PatchCue-invoked.
 - Search existing PRs, then plan comments. A ready PR → report it and stop. A draft PR or plan comment → resume from it.
 - Claim the issue for the authenticated GitHub user. Stop rather than taking an issue assigned to another user.
-- Too broad for one PR → stop and route to `epic-plan <N>`.
+- Too broad for one PR → stop and route to `issue <N>` for a split.
 
 ## Plan
 
@@ -82,7 +82,7 @@ OUTCOME: pr|data-fix|question|superseded
 - The PR body says `Fixes #<N>`, what changed, which checks ran, and the status of each acceptance criterion.
 - Mark the PR ready only when checks pass and `gh pr view --json mergeable,mergeStateStatus` shows `MERGEABLE`/`CLEAN`. A body phrase never stands in for draft state.
 - If the run is PatchCue-invoked, leave its PR as a draft and never call `gh pr ready`. Post the marked `OUTCOME: pr` issue comment only after the draft PR and its checks pass.
-- Past ~800 changed lines → stop and route to `epic-plan`.
+- Past ~800 changed lines → stop and route to `issue <N>` for a split.
 
 ## Resume
 

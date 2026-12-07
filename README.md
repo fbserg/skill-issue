@@ -17,10 +17,8 @@ cd skill-issue
 
 # 3. Use
 # In Claude Code or Codex, invoke:
-/epic-plan "add dark mode to the settings page"
-# The agent scopes and drafts a GitHub epic with child issues.
-# Execute children via:
-/resolve-issue <child-number>
+/resolve-issue 42
+# The agent takes the issue to a review-ready PR in a worktree.
 ```
 
 ## Skills
@@ -31,7 +29,6 @@ cd skill-issue
 |---|---|
 | [`adversarial-review`](skills/codex/adversarial-review/SKILL.md) | Read-only red-team pass over a plan or diff before risky work lands. |
 | [`blitz`](skills/codex/blitz/SKILL.md) | Fast execution of ad-hoc lanes in parallel worktrees. |
-| [`epic-plan`](skills/codex/epic-plan/SKILL.md) | Scope broad work into a tracker issue and right-sized child issues; materializes on GitHub with no approval gate. |
 | [`issue`](skills/codex/issue/SKILL.md) | Front door for GitHub issue work; scopes ideas or routes issue numbers to resolve-issue. |
 | [`resolve-issue`](skills/codex/resolve-issue/SKILL.md) | One issue to review-ready PR in an isolated worktree; never merges. |
 | [`zero`](skills/shared/zero/SKILL.md) | Shared destructive cleanup workflow with proof-before-delete classification. |
@@ -41,10 +38,9 @@ cd skill-issue
 | Skill | Description |
 |---|---|
 | [`adversary`](skills/claude/adversary/SKILL.md) | Cross-model red-team: sends a plan or diff to Codex (GPT) for an adversarial pass before committing. |
-| [`blitz`](skills/claude/blitz/SKILL.md) | Lightweight executor for ad-hoc lanes: parallel worktrees, no pipeline ceremony. Owns all batches, filed or not. |
+| [`blitz`](skills/claude/blitz/SKILL.md) | Lightweight executor for ad-hoc lanes: parallel worktrees, no pipeline ceremony. Owns all batches, filed or not. Splits oversized work into sub-issues first. |
 | [`deep-research`](skills/claude/deep-research/SKILL.md) | Opus-planned multi-source research with disconfirmation lens, GRADE evidence tiers, and a saturation loop. |
-| [`epic-plan`](skills/claude/epic-plan/SKILL.md) | Planner: contract plus child issues that execute via /resolve-issue and /blitz; re-enters from GitHub state. |
-| [`resolve-issue`](skills/claude/resolve-issue/SKILL.md) | One issue to review-ready PR in a worktree; never merges. Bounces a true epic to /epic-plan. |
+| [`resolve-issue`](skills/claude/resolve-issue/SKILL.md) | One issue to review-ready PR in a worktree; never merges. Bounces an oversized issue to /blitz. |
 | [`patchcue-resolve-issue`](skills/claude/patchcue-resolve-issue/SKILL.md) | PatchCue worker workflow for Claude Code; same marked plan/outcome protocol as the Codex `resolve-issue` skill. |
 | [`simplify-sweep`](skills/claude/simplify-sweep/SKILL.md) | Batch-clean a pushed commit range via headless Sonnet /simplify per area; orchestrator reviews and commits. |
 
@@ -65,7 +61,7 @@ Claude skills remain available for Claude Code. Codex uses the separate
 | A rough idea (no issue yet) | Ask the agent to file it, then `/resolve-issue <N>` |
 | Multiple issues | `/blitz 42 43 44` — parallel lanes |
 | Ad-hoc lanes, nothing filed | `/blitz` — parallel worktrees, no issue required |
-| A true epic (multi-session, multiple deliverables) | `/epic-plan <topic>` → `/resolve-issue <child-number>` |
+| Work too big for one session | `/blitz <topic>` — splits it into sub-issues, then runs them as parallel lanes |
 
 Claiming (assign yourself), plan-comment-before-branch, and PR-only delivery are built in — you never merge your own PR.
 

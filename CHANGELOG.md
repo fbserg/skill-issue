@@ -4,6 +4,11 @@ All notable changes to this project will be documented here.
 
 ## Unreleased
 
+- Deleted `epic-plan` (Claude and Codex), `SCHEMA.md`, and the last `epic-run`
+  notes. Claude `blitz` and Codex `issue` now split oversized work into native
+  GitHub sub-issues, one fresh context and one disjoint file set each, and
+  `resolve-issue` bounces oversized issues there.
+
 - Removed the Codex `ww` skill and its install and routing references.
 
 - `zero`: resolve active draft PRs through their normal review and test gates.

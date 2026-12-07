@@ -232,21 +232,7 @@ class Gate:
         return codex_text[body_start:body_end]
 
 
-GATES = [
-    Gate(
-        skill="epic-plan",
-        gate_id="dont-invent-scope",
-        claude_path="skills/claude/epic-plan/SKILL.md",
-        claude_anchor="**Don't invent scope.**",
-        claude_end_anchor="\n2. **No PRD bloat.**",
-        codex_path="skills/codex/epic-plan/SKILL.md",
-        codex_marker="dont-invent-scope",
-        codex_insert_after="- Do not implement code.",
-        codex_replace=None,
-        bullet_prefix="- ",
-        max_len=250,
-    ),
-]
+GATES: list[Gate] = []
 
 # The one gate REWRITE (item #5): codex/blitz's DONE gate currently contradicts
 # its own claude source (per-follow-up `gh issue create` vs "findings return

@@ -20,6 +20,25 @@ git and is never treated as a lane file. Re-running with nothing pending is
 a no-op (exit 0); a lane file that doesn't parse as dated entries is a hard
 error naming the file — never a partial or silently-skipped merge.
 
+## 2026-12-07 — epic-plan deleted; blitz and issue split oversized work
+
+**Decision:** Delete `epic-plan` for Claude and Codex, `SCHEMA.md`, and the
+remaining `epic-run` notes. This supersedes the planner entry in the 2026-07-10
+lineup ruling and the 2026-11-03 shrink. Claude `blitz` and Codex `issue` split
+work too big for one session into a tracker with native GitHub sub-issues. Each
+sub-issue fits one fresh context and owns files no sibling touches, so the
+lanes run in parallel.
+
+**Evidence:** A private-repo epic filed on 2026-12-05 from a plain conversation,
+without the skill, had 8 children with waves and file-conflict notes and closed
+in about 2.5 hours. oracle-dev transcripts show no `epic-plan` invocation after
+2026-11-03, against 13 in the 60 days before 2026-10-14. `gh` 2.102 creates
+sub-issues and blocking links natively, which replaces the marker, the `epic`
+labels and the checklist re-sync. Owner direction 2026-12-07.
+
+**Reopen when:** split work shows duplicated issues, lanes that collide on
+files, or missed scope.
+
 ## 2026-11-05 — Remove the Codex ww skill
 
 **Decision:** Delete the Codex `ww` skill, its installed symlink, and active
@@ -279,7 +298,7 @@ command, or a broken invariant verified at file:line — or it is advisory and
 triggers nothing. Deleted outright: the always-all-four lens mandate, the
 blocker-verification skeptic panel, the intent validator, and the three-cycle
 cap (now one fix cycle + one opus-worker retry per surviving blocker). The
-skill went 487 → ~215 lines; `/issue` and `/epic-plan` were compressed in the
+skill went 487 → ~215 lines; `/issue` and `epic-plan` were compressed in the
 same pass (watchdog mechanics live only in `docs/lane-watchdog.md`).
 
 **Rationale:** the panel was generating its own workload — reviewers
@@ -373,7 +392,7 @@ review lenses would have caught; or the mirrors go untouched and unused for 8+ w
 **Decision:** the lineup stays four execution entry points with explicit
 boundaries, no new orchestrator skill.
 
-- `/epic-plan` plans (tracker + children, adversarial decomposition review, GO
+- `epic-plan` plans (tracker + children, adversarial decomposition review, GO
   gate, close-out verification). It never executes.
 - `/issue` runs FILED issues — single or batch (≤4 lanes, watchdog,
   GitHub-state resume) via `/resolve-issue`, which self-scales.

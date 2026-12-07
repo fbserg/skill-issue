@@ -20,10 +20,6 @@ a product decision.
 
 **Do not run `/zero` on a repo where other agents are still working.**
 
-### Deprecated components (epic-run / epic-tools)
-
-The `epic-run` orchestrator and `epic-tools` CLI were deleted. Their security surface no longer exists.
-
 ## Known limitations
 
-- Skills are prompt files read by LLMs. Adversarial content in GitHub issues, PR bodies, or file content could potentially influence model behavior. Keep this in mind when running `/resolve-issue` or `/epic-plan` on repos with untrusted content in issues.
+- Skills are prompt files read by LLMs. Adversarial content in GitHub issues, PR bodies, or file content could potentially influence model behavior. Keep this in mind when running `/resolve-issue` or `/blitz` on repos with untrusted content in issues.

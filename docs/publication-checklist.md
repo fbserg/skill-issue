@@ -20,7 +20,6 @@ Before tagging and announcing a new release:
 - [ ] `sweep` frontmatter declares `code-simplifier` plugin dependency
 
 ## Functional
-- [ ] `/epic-plan "<topic>"` runs contract → research → decompose → review → materialize and asks contract questions one at a time
 - [ ] No skill references an unshipped sibling skill
 
 ## Repo

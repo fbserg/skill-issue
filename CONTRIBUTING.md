@@ -19,7 +19,7 @@ For security issues, see [SECURITY.md](SECURITY.md).
 ## Skill guidelines
 
 - Treat this repository as the canonical edit point for every shipped skill, hook,
-  and tool (installed per `docs/install.md`) — e.g. epic-plan, simplify-sweep, and
+  and tool (installed per `docs/install.md`) — e.g. blitz, simplify-sweep, and
   zero. Installed entries under `~/.claude/skills` and `~/.local/bin` should be
   symlinks back here; run `python3 scripts/check-install.py` after changing
   install wiring.
