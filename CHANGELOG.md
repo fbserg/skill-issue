@@ -14,8 +14,8 @@ All notable changes to this project will be documented here.
   machine-specific paths and history notes from `pretool-bash.sh`.
 
 - Added shared `dot-screenshots` for Claude, Codex and Antigravity: a
-  Hammerspoon module takes a full-screen screenshot per 10 minutes of active
-  Dot use, and the skill removes only the shots the micro1 daily report would
+  Hammerspoon module captures the display with the focused Dot window every five
+  minutes, including time spent waiting for responses, and the skill removes only the shots the micro1 daily report would
   reject, then trims to Dot's count.
 
 - Added Claude `worth`: reads a post, article, repo, or pasted text and judges

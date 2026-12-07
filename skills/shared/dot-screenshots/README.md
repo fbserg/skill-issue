@@ -4,7 +4,7 @@ The micro1 Daily Activity Log asks for 3–4 screenshots of your Dot work per ho
 
 ## What it does
 
-- `dot-shots.lua` runs in Hammerspoon and takes one full-screen screenshot per 10 minutes of Dot use. A minute counts only while ChatGPT (the app, or a chatgpt.com tab in Chrome) is in front and you have typed or moved the mouse in the last two minutes. Shots stay on your Mac in `~/Pictures/Dot/<date>/`.
+- `dot-shots.lua` runs in Hammerspoon and captures only the display that holds the focused ChatGPT window (the app or a chatgpt.com tab in Chrome). It takes one shot per five minutes in front, including time spent waiting for a response. Shots stay on your Mac in `~/Pictures/Dot/<date>/`.
 - The `dot-screenshots` skill removes the shots the report would reject anyway: no Dot work on screen, workspace or settings screens, the wrong day, and duplicates. It then trims to the count Dot asks for, spread evenly across the day.
 
 ## What it does not do
@@ -61,7 +61,7 @@ The micro1 Daily Activity Log asks for 3–4 screenshots of your Dot work per ho
 
 ### Check it works
 
-The menu bar shows **Dot**. After 10 minutes of work in Dot it reads `Dot 10m · 1📸`, and the shot is in today's folder. Click the item to open the folder. If you get an alert about Screen Recording, step 4 is not done yet.
+The menu bar shows **Dot**. After five minutes of work in Dot it reads `Dot 5m · 1📸`, and the shot is in today's folder. Click the item to open the folder. If you get an alert about Screen Recording, step 4 is not done yet.
 
 ## Daily use
 
@@ -77,7 +77,7 @@ Removed shots go to the macOS Trash, so you can put one back.
 
 ## Settings
 
-The top of `dot-shots.lua` holds the interval (`every`, in seconds), the idle cut-off and the save folder. Edit them and reload the Hammerspoon config.
+The top of `dot-shots.lua` holds the interval (`every`, in seconds) and the save folder. Edit them and reload the Hammerspoon config.
 
 ## Update and uninstall
 

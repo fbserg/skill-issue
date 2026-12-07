@@ -1,6 +1,4 @@
--- Dot screenshots: one full-screen shot per 10 minutes of active Dot use, for the micro1
--- Daily Activity Log. Dot runs in ChatGPT. Time counts only while the ChatGPT app, or a Chrome
--- tab on chatgpt.com, is in front and the keyboard or mouse moved in the last two minutes.
+-- Capture the display with the focused Dot window every five minutes of foreground time.
 --
 -- Shots land in ~/Pictures/Dot/<YYYY-MM-DD>/ by this computer's local date. A menu-bar item
 -- shows the day's Dot minutes and shot count, and opens the folder.
@@ -14,8 +12,7 @@
 --      allow Hammerspoon to control Chrome when macOS asks.
 local bundle = "com.openai.chat"
 local tick = 15
-local every = 600
-local idleLimit = 120
+local every = 300
 local root = os.getenv("HOME") .. "/Pictures/Dot"
 
 local M = {}
@@ -36,18 +33,24 @@ local function show(dir, seconds)
     M.menu:setTitle(string.format("Dot %dm · %d📸", seconds // 60, shots))
 end
 
-local function onDot()
-    local app = hs.application.frontmostApplication()
-    if not app then return false end
-    if app:bundleID() == bundle then return true end
-    if app:bundleID() ~= "com.google.Chrome" then return false end
-    -- Fails with no Chrome window, or until Hammerspoon may control Chrome (asked once).
-    local ok, url = hs.osascript.applescript('tell application "Google Chrome" to get URL of active tab of front window')
-    return ok and url:match("^https://chatgpt%.com/") ~= nil
+local function dotScreen()
+    local session = hs.caffeinate.sessionProperties()
+    if not session or not session.kCGSSessionOnConsoleKey or session.CGSSessionScreenIsLocked then return end
+    local window = hs.window.focusedWindow()
+    if not window or not window:isVisible() then return end
+    local id = window:application():bundleID()
+    if id == "com.google.Chrome" then
+        local ok, url = hs.osascript.applescript('tell application "Google Chrome" to get URL of active tab of front window')
+        if not ok or not url:match("^https://chatgpt%.com/") or window ~= hs.window.focusedWindow() then return end
+    elseif id ~= bundle then
+        return
+    end
+    return window:screen()
 end
 
 local function step()
-    if hs.host.idleTime() > idleLimit or not onDot() then return end
+    local screen = dotScreen()
+    if not screen then return end
     local day = os.date("%Y-%m-%d")
     local dir = root .. "/" .. day
     hs.fs.mkdir(root)
@@ -64,8 +67,7 @@ local function step()
             return show(dir, after)
         end
         -- screencapture keeps the display's native Retina size. hs.screen:snapshot() saves 4x.
-        local window = hs.window.focusedWindow()
-        local frame = (window and window:screen() or hs.screen.mainScreen()):fullFrame()
+        local frame = screen:fullFrame()
         local path = dir .. "/" .. day .. "_" .. os.date("%H%M%S") .. ".png"
         local output, ok = hs.execute(string.format("/usr/sbin/screencapture -x -R%d,%d,%d,%d '%s' 2>&1",
             frame.x, frame.y, frame.w, frame.h, path))

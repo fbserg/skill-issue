@@ -1,14 +1,15 @@
 ---
 name: dot-screenshots
 description: Prepare a day's Dot activity screenshots for the micro1 Daily Activity Log. Moves out shots the report would reject anyway, trims to the count Dot asks for with an even spread across the day, and reports role fit and sensitive content without acting on them. Use for "clean up screenshots" or before /dailyreport.
-dependencies:
-  - Hammerspoon with dot-shots.lua from this folder (see README.md)
-  - macOS `sips` and `trash`
+metadata:
+  dependencies:
+    - Hammerspoon with dot-shots.lua from this folder (see README.md)
+    - macOS `sips` and `trash`
 ---
 
 # Dot screenshots
 
-`dot-shots.lua` saves a full-screen shot per 10 minutes of active Dot use in `~/Pictures/Dot/<YYYY-MM-DD>/`. The report embeds every valid screenshot the expert uploads. This skill leaves a set the report will accept and that shows the day as it was.
+`dot-shots.lua` saves a shot of the display with the focused Dot window per five minutes of foreground time in `~/Pictures/Dot/<YYYY-MM-DD>/`. The report embeds every valid screenshot the expert uploads. This skill leaves a set the report will accept and that shows the day as it was.
 
 The report's own rules decide validity. Read them from `~/Pictures/Dot/reporting-skill.md`, the expert's copy of the micro1 reporting skill. If it is missing, ask the expert to save their copy there and stop.
 
