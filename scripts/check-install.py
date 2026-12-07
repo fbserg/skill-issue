@@ -19,9 +19,9 @@ CODEX_SKILLS = skill_names("codex")
 CLAUDE_SKILLS = skill_names("claude")
 SHARED_SKILLS = skill_names("shared")
 # install.sh links only these shared skills into Codex.
-CODEX_SHARED_SKILLS = ("zero", "herdr-share", "split")
+CODEX_SHARED_SKILLS = ("zero", "herdr-share", "split", "dot-screenshots")
 # install.sh links only these shared skills into Antigravity.
-ANTIGRAVITY_SHARED_SKILLS = ("split",)
+ANTIGRAVITY_SHARED_SKILLS = ("split", "dot-screenshots")
 
 # Delegate agent definitions symlinked into ~/.claude/agents/.
 AGENTS = tuple(sorted(path.name for path in (REPO_ROOT / "agents").glob("*.md")))

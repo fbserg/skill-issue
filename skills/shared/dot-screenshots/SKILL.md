@@ -1,7 +1,6 @@
 ---
 name: dot-screenshots
 description: Prepare a day's Dot activity screenshots for the micro1 Daily Activity Log. Moves out shots the report would reject anyway, trims to the count Dot asks for with an even spread across the day, and reports role fit and sensitive content without acting on them. Use for "clean up screenshots" or before /dailyreport.
-user-invocable: true
 dependencies:
   - Hammerspoon with dot-shots.lua from this folder (see README.md)
   - macOS `sips` and `trash`
@@ -21,7 +20,7 @@ The report's own rules decide validity. Read them from `~/Pictures/Dot/reporting
 
 ## Review
 
-Make 1600 px review copies (`sips -Z 1600`) in a scratch folder, so the originals stay untouched. Hand the review to one subagent, or do it yourself if you already are one. It reads the reporting skill's sections on activity screenshots, screenshot alignment and role alignment, then views every image. For each image it returns the original filename and these fields:
+Make 1600 px review copies (`sips -Z 1600`) in a scratch folder, so the originals stay untouched. Hand the review to one subagent if your agent can start one. Otherwise do it yourself. It reads the reporting skill's sections on activity screenshots, screenshot alignment and role alignment, then views every image. For each image it returns the original filename and these fields:
 
 - `verdict`: `keep` or `remove`
 - `reason`: one short line, with no quoted private content

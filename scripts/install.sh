@@ -57,7 +57,7 @@ echo ""
 
 echo "Shared Codex skills:"
 if ! is_external_dir "${HOME}/.codex/skills"; then
-  for name in zero herdr-share split; do
+  for name in zero herdr-share split dot-screenshots; do
     ln -sfn "${REPO_ROOT}/skills/shared/${name}" "${HOME}/.codex/skills/${name}"
     echo "  ~/.codex/skills/${name} -> ${REPO_ROOT}/skills/shared/${name}"
   done
@@ -65,7 +65,7 @@ fi
 
 # ── Antigravity skills ───────────────────────────────────────────────────────
 echo "Shared Antigravity skills:"
-for name in split; do
+for name in split dot-screenshots; do
   ln -sfn "${REPO_ROOT}/skills/shared/${name}" "${HOME}/.gemini/config/skills/${name}"
   echo "  ~/.gemini/config/skills/${name} -> ${REPO_ROOT}/skills/shared/${name}"
 done

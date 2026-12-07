@@ -5,7 +5,7 @@ The micro1 Daily Activity Log asks for 3–4 screenshots of your Dot work per ho
 ## What it does
 
 - `dot-shots.lua` runs in Hammerspoon and takes one full-screen screenshot per 10 minutes of Dot use. A minute counts only while ChatGPT (the app, or a chatgpt.com tab in Chrome) is in front and you have typed or moved the mouse in the last two minutes. Shots stay on your Mac in `~/Pictures/Dot/<date>/`.
-- The `/dot-screenshots` skill for Claude Code removes the shots the report would reject anyway: no Dot work on screen, workspace or settings screens, the wrong day, and duplicates. It then trims to the count Dot asks for, spread evenly across the day.
+- The `dot-screenshots` skill removes the shots the report would reject anyway: no Dot work on screen, workspace or settings screens, the wrong day, and duplicates. It then trims to the count Dot asks for, spread evenly across the day.
 
 ## What it does not do
 
@@ -18,7 +18,7 @@ The micro1 Daily Activity Log asks for 3–4 screenshots of your Dot work per ho
 
 - A Mac
 - [Hammerspoon](https://www.hammerspoon.org), free
-- [Claude Code](https://claude.com/claude-code), for the cleanup skill only. The screenshots work without it.
+- For the cleanup skill only: an AI agent CLI that can read files and view images, such as Claude Code, Codex or Antigravity. The screenshots work without one.
 
 ## Install
 
@@ -39,7 +39,7 @@ The micro1 Daily Activity Log asks for 3–4 screenshots of your Dot work per ho
 
    ```bash
    mkdir -p ~/.hammerspoon
-   ln -sfn ~/skill-issue/skills/claude/dot-screenshots/dot-shots.lua ~/.hammerspoon/dot-shots.lua
+   ln -sfn ~/skill-issue/skills/shared/dot-screenshots/dot-shots.lua ~/.hammerspoon/dot-shots.lua
    echo 'dotShots = require("dot-shots")' >> ~/.hammerspoon/init.lua
    ```
 
@@ -47,12 +47,15 @@ The micro1 Daily Activity Log asks for 3–4 screenshots of your Dot work per ho
 
 4. Allow screen capture. Turn on Hammerspoon under System Settings > Privacy & Security > Screen Recording, then reload the config again. If you use Dot in Chrome, allow Hammerspoon to control Chrome when macOS asks.
 
-5. Install the cleanup skill:
+5. Install the cleanup skill by linking the folder into your CLI's skills folder:
 
-   ```bash
-   mkdir -p ~/.claude/skills
-   ln -sfn ~/skill-issue/skills/claude/dot-screenshots ~/.claude/skills/dot-screenshots
-   ```
+   | CLI | Command |
+   |---|---|
+   | Claude Code | `mkdir -p ~/.claude/skills && ln -sfn ~/skill-issue/skills/shared/dot-screenshots ~/.claude/skills/dot-screenshots` |
+   | Codex | `mkdir -p ~/.codex/skills && ln -sfn ~/skill-issue/skills/shared/dot-screenshots ~/.codex/skills/dot-screenshots` |
+   | Antigravity | `mkdir -p ~/.gemini/config/skills && ln -sfn ~/skill-issue/skills/shared/dot-screenshots ~/.gemini/config/skills/dot-screenshots` |
+
+   Another agent CLI needs no install. Tell it to follow `~/skill-issue/skills/shared/dot-screenshots/SKILL.md`.
 
 6. Save your copy of the micro1 reporting skill (its `SKILL.md`) as `~/Pictures/Dot/reporting-skill.md`. The cleanup skill checks screenshots against its rules.
 
@@ -64,7 +67,10 @@ The menu bar shows **Dot**. After 10 minutes of work in Dot it reads `Dot 10m ·
 
 1. Work in Dot as usual. Leave Hammerspoon running.
 2. Run `/dailyreport` in Dot. When it asks for activity screenshots ("attach 9–12"), note the upper number.
-3. In Claude Code, run `/dot-screenshots <your job title> <that number>`, for example `/dot-screenshots Business Systems Developer 12`.
+3. Ask your agent to clean up the screenshots with your job title and that number:
+   - Claude Code: `/dot-screenshots Business Systems Developer 12`
+   - Codex: `$dot-screenshots Business Systems Developer 12`
+   - Any other agent: "Clean up my Dot screenshots. Job title Business Systems Developer, count 12."
 4. Upload the shots left in `~/Pictures/Dot/<date>/`. The workspace screenshot Dot asks for first is separate. Take it by hand with the workspace picker open.
 
 Removed shots go to the macOS Trash, so you can put one back.
@@ -76,4 +82,4 @@ The top of `dot-shots.lua` holds the interval (`every`, in seconds), the idle cu
 ## Update and uninstall
 
 - Update: `git -C ~/skill-issue pull`, then reload the Hammerspoon config.
-- Uninstall: delete the `require("dot-shots")` line from `~/.hammerspoon/init.lua`, then remove `~/.hammerspoon/dot-shots.lua` and `~/.claude/skills/dot-screenshots`. Your screenshots stay in `~/Pictures/Dot`.
+- Uninstall: delete the `require("dot-shots")` line from `~/.hammerspoon/init.lua`, then remove `~/.hammerspoon/dot-shots.lua` and the skill link from step 5. Your screenshots stay in `~/Pictures/Dot`.

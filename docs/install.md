@@ -38,12 +38,13 @@ ln -sfn "$PWD/skills/claude/worth"           ~/.claude/skills/worth
 ### Shared (Claude)
 
 These are authored once under `skills/shared/`. Do not duplicate them under
-`skills/claude/`. `split` also installs for Codex and Antigravity below.
+`skills/claude/`. `split` and `dot-screenshots` also install for Codex and Antigravity below.
 
 ```bash
 mkdir -p ~/.claude/skills
 ln -sfn "$PWD/skills/shared/zero"                ~/.claude/skills/zero
 ln -sfn "$PWD/skills/shared/split"               ~/.claude/skills/split
+ln -sfn "$PWD/skills/shared/dot-screenshots"     ~/.claude/skills/dot-screenshots
 ```
 
 ### Codex
@@ -56,6 +57,7 @@ ln -sfn "$PWD/skills/codex/issue"              ~/.codex/skills/issue
 ln -sfn "$PWD/skills/codex/resolve-issue"      ~/.codex/skills/resolve-issue
 ln -sfn "$PWD/skills/shared/zero"              ~/.codex/skills/zero
 ln -sfn "$PWD/skills/shared/split"             ~/.codex/skills/split
+ln -sfn "$PWD/skills/shared/dot-screenshots"   ~/.codex/skills/dot-screenshots
 ```
 
 ### Antigravity
@@ -63,6 +65,7 @@ ln -sfn "$PWD/skills/shared/split"             ~/.codex/skills/split
 ```bash
 mkdir -p ~/.gemini/config/skills
 ln -sfn "$PWD/skills/shared/split" ~/.gemini/config/skills/split
+ln -sfn "$PWD/skills/shared/dot-screenshots" ~/.gemini/config/skills/dot-screenshots
 ```
 
 ### Agents
@@ -110,15 +113,15 @@ rm ~/.claude/skills/simplify-sweep
 rm ~/.claude/skills/worth
 
 # Remove shared skill symlinks (installed for Claude)
-rm ~/.claude/skills/zero ~/.claude/skills/split
+rm ~/.claude/skills/zero ~/.claude/skills/split ~/.claude/skills/dot-screenshots
 
 # Remove Codex skill symlinks
 rm ~/.codex/skills/adversarial-review ~/.codex/skills/blitz
 rm ~/.codex/skills/issue
-rm ~/.codex/skills/resolve-issue ~/.codex/skills/zero ~/.codex/skills/split
+rm ~/.codex/skills/resolve-issue ~/.codex/skills/zero ~/.codex/skills/split ~/.codex/skills/dot-screenshots
 
 # Remove Antigravity skill symlinks
-rm ~/.gemini/config/skills/split
+rm ~/.gemini/config/skills/split ~/.gemini/config/skills/dot-screenshots
 
 # Remove agent symlinks
 rm ~/.claude/agents/explore-mid.md
