@@ -1,4 +1,5 @@
--- Capture the display with the focused Dot window every five minutes of foreground time.
+-- Count foreground time in ChatGPT, and per five minutes of it capture the display once the
+-- Dot chat is in front. Set `tab` to your Dot's name if you renamed it.
 --
 -- Shots land in ~/Pictures/Dot/<YYYY-MM-DD>/ by this computer's local date. A menu-bar item
 -- shows the day's Dot minutes and shot count, and opens the folder.
@@ -10,12 +11,13 @@
 --   4. Reload the Hammerspoon config, then turn on Hammerspoon under
 --      System Settings > Privacy & Security > Screen Recording. If you run Dot in Chrome,
 --      allow Hammerspoon to control Chrome when macOS asks.
-local bundle = "com.openai.chat"
+local bundle = "com.openai.codex"
+local tab = "Dot"
 local tick = 15
 local every = 300
 local root = os.getenv("HOME") .. "/Pictures/Dot"
 
-local M = {}
+local M = { pending = false }
 
 local function activeSeconds(dir)
     local file = io.open(dir .. "/active-seconds")
@@ -33,7 +35,8 @@ local function show(dir, seconds)
     M.menu:setTitle(string.format("Dot %dm · %d📸", seconds // 60, shots))
 end
 
-local function dotScreen()
+-- Returns the focused ChatGPT window, or nil when ChatGPT is not in front.
+local function chatWindow()
     local session = hs.caffeinate.sessionProperties()
     if not session or not session.kCGSSessionOnConsoleKey or session.CGSSessionScreenIsLocked then return end
     local window = hs.window.focusedWindow()
@@ -45,12 +48,12 @@ local function dotScreen()
     elseif id ~= bundle then
         return
     end
-    return window:screen()
+    return window
 end
 
 local function step()
-    local screen = dotScreen()
-    if not screen then return end
+    local window = chatWindow()
+    if not window then return end
     local day = os.date("%Y-%m-%d")
     local dir = root .. "/" .. day
     hs.fs.mkdir(root)
@@ -60,18 +63,21 @@ local function step()
     local file = assert(io.open(dir .. "/active-seconds", "w"))
     file:write(after)
     file:close()
-    if after // every > before // every then
+    if after // every > before // every then M.pending = true end
+    -- The focused window title starts with the name of the open chat.
+    if M.pending and window:title():find(tab, 1, true) == 1 then
         -- Without the permission macOS returns only the wallpaper.
         if not hs.screenRecordingState() then
             hs.alert.show("Dot screenshot skipped: grant Screen Recording to Hammerspoon", 10)
             return show(dir, after)
         end
         -- screencapture keeps the display's native Retina size. hs.screen:snapshot() saves 4x.
-        local frame = screen:fullFrame()
+        local frame = window:screen():fullFrame()
         local path = dir .. "/" .. day .. "_" .. os.date("%H%M%S") .. ".png"
         local output, ok = hs.execute(string.format("/usr/sbin/screencapture -x -R%d,%d,%d,%d '%s' 2>&1",
             frame.x, frame.y, frame.w, frame.h, path))
         assert(ok and hs.fs.attributes(path), "screencapture failed: " .. output)
+        M.pending = false
     end
     show(dir, after)
 end

@@ -4,6 +4,10 @@ All notable changes to this project will be documented here.
 
 ## Unreleased
 
+- `dot-shots.lua` now finds the ChatGPT app under its new `com.openai.codex`
+  bundle ID. It counts all ChatGPT time and takes each shot once the Dot chat
+  is open.
+
 - Added `AGENTS.md` as the repo's single agent instruction file. Rewrote
   `README.md`: one install path, shared skills first, `herdr-share` listed,
   the hooks count corrected, and the duplicate `zero` row removed.

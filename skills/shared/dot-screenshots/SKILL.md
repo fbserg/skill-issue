@@ -9,7 +9,7 @@ metadata:
 
 # Dot screenshots
 
-`dot-shots.lua` saves a shot of the display with the focused Dot window per five minutes of foreground time in `~/Pictures/Dot/<YYYY-MM-DD>/`. The report embeds every valid screenshot the expert uploads. This skill leaves a set the report will accept and that shows the day as it was.
+`dot-shots.lua` counts foreground time in ChatGPT and, per five minutes of it, saves a shot of the display once the Dot chat is open, in `~/Pictures/Dot/<YYYY-MM-DD>/`. The report embeds every valid screenshot the expert uploads. This skill leaves a set the report will accept and that shows the day as it was.
 
 The report's own rules decide validity. Read them from `~/Pictures/Dot/reporting-skill.md`, the expert's copy of the micro1 reporting skill. If it is missing, ask the expert to save their copy there and stop.
 
