@@ -24,7 +24,7 @@ error naming the file — never a partial or silently-skipped merge.
 
 **Decision:** Delete `epic-plan` for Claude and Codex, `SCHEMA.md`, and the
 remaining `epic-run` notes. This supersedes the planner entry in the 2026-07-10
-lineup ruling and the 2026-11-03 shrink. Claude `split` (17 lines) and Codex
+lineup ruling and the 2026-11-03 shrink. Claude `split` and Codex
 `issue` break work too big for one session into a tracker with native GitHub
 sub-issues. `split` keeps a planning trigger that stops before any code. Each
 sub-issue fits one fresh context and owns files no sibling touches, so the
