@@ -4,6 +4,10 @@ All notable changes to this project will be documented here.
 
 ## Unreleased
 
+- Added `AGENTS.md` as the repo's single agent instruction file. Rewrote
+  `README.md`: one install path, shared skills first, `herdr-share` listed,
+  the hooks count corrected, and the duplicate `zero` row removed.
+
 - Removed `confetti-gate.sh`, `docs/rtk-tombstone.md`,
   `docs/single-serving-site-host.md` and `docs/skill-slicing.md`. Pruned
   `docs/DECISIONS.md` to the rulings that still govern the repo. Dropped

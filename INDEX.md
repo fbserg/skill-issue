@@ -6,7 +6,7 @@ Primary audience: LLM agents. Use this file to locate skills, hooks, tools, and 
 
 - `skills/codex/` — skills installed into `~/.codex/skills/`
 - `skills/claude/` — skills installed into `~/.claude/skills/`
-- `skills/shared/` — skills symlinked into `~/.claude/skills/`; `zero` is also symlinked into `~/.codex/skills/`
+- `skills/shared/` — skills symlinked into `~/.claude/skills/` and `~/.codex/skills/`; `split` and `dot-screenshots` also into `~/.gemini/config/skills/`
 - `agents/` — named subagent types with pinned model/effort, installed into `~/.claude/agents/`
 - `hooks/claude/` — standalone Claude Code hooks (not a mirror of the live set)
 - `scripts/` — repo maintenance scripts
@@ -37,11 +37,10 @@ Primary audience: LLM agents. Use this file to locate skills, hooks, tools, and 
 | blitz | `skills/codex/blitz/SKILL.md` | Fast execution of ad-hoc lanes in parallel worktrees. |
 | issue | `skills/codex/issue/SKILL.md` | Front door for GitHub issue work; scope ideas or route issue numbers to resolve-issue. |
 | resolve-issue | `skills/codex/resolve-issue/SKILL.md` | One GitHub issue to review-ready PR, solo in an isolated worktree. Never merges. |
-| zero | `skills/shared/zero/SKILL.md` | Shared destructive cleanup with proof-before-delete classification. |
 
 ---
 
-## Shared skills (`skills/shared/`) — installed for Claude; `zero`, `split` and `dot-screenshots` also for Codex; `split` and `dot-screenshots` also for Antigravity
+## Shared skills (`skills/shared/`) — installed for Claude and Codex; `split` and `dot-screenshots` also for Antigravity
 
 | Name | Path | TLDR |
 |---|---|---|
