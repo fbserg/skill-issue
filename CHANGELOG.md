@@ -4,6 +4,10 @@ All notable changes to this project will be documented here.
 
 ## Unreleased
 
+- Added Claude `dot-screenshots`: a Hammerspoon module takes a full-screen
+  screenshot per 10 minutes of active Dot use, and the skill removes only the
+  shots the micro1 daily report would reject, then trims to Dot's count.
+
 - Added Claude `worth`: reads a post, article, repo, or pasted text and judges
   whether it applies to your global rules and recently active projects.
 
