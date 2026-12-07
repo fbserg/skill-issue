@@ -23,7 +23,6 @@ Primary audience: LLM agents. Use this file to locate skills, hooks, tools, and 
 | blitz | `skills/claude/blitz/SKILL.md` | Lightweight executor for ad-hoc lanes: parallel worktrees, no pipeline ceremony. |
 | deep-research | `skills/claude/deep-research/SKILL.md` | Opus-planned multi-source research with disconfirmation lens, GRADE evidence tiers, and a saturation loop. |
 | resolve-issue | `skills/claude/resolve-issue/SKILL.md` | One issue → review-ready PR in a worktree. Bounces an oversized issue to /split. Never merges. |
-| split | `skills/claude/split/SKILL.md` | Investigates a big task and files it as parallel sub-issues. Writes no code. |
 | patchcue-resolve-issue | `skills/claude/patchcue-resolve-issue/SKILL.md` | PatchCue's headless Claude worker: reads the Codex `resolve-issue` protocol through `protocol.md` and posts the marked plan/outcome comments. Never merges. |
 | simplify-sweep | `skills/claude/simplify-sweep/SKILL.md` | Batch-clean a pushed commit range via headless Sonnet /simplify per area; orchestrator reviews and commits. |
 | worth | `skills/claude/worth/SKILL.md` | Judge whether a post, article, repo, or pasted text applies to your own rules and active projects. |
@@ -42,11 +41,12 @@ Primary audience: LLM agents. Use this file to locate skills, hooks, tools, and 
 
 ---
 
-## Shared skills (`skills/shared/`) — installed for Claude; `zero` also for Codex
+## Shared skills (`skills/shared/`) — installed for Claude; `zero` and `split` also for Codex; `split` also for Antigravity
 
 | Name | Path | TLDR |
 |---|---|---|
 | zero | `skills/shared/zero/SKILL.md` | Destructive repo reset: checkpoint, merge all branches/worktrees into main, push. Read before use. |
+| split | `skills/shared/split/SKILL.md` | Investigates a big task and files it as parallel sub-issues. Writes no code. |
 
 ---
 

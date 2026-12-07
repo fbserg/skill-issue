@@ -19,7 +19,9 @@ CODEX_SKILLS = skill_names("codex")
 CLAUDE_SKILLS = skill_names("claude")
 SHARED_SKILLS = skill_names("shared")
 # install.sh links only these shared skills into Codex.
-CODEX_SHARED_SKILLS = ("zero", "herdr-share")
+CODEX_SHARED_SKILLS = ("zero", "herdr-share", "split")
+# install.sh links only these shared skills into Antigravity.
+ANTIGRAVITY_SHARED_SKILLS = ("split",)
 
 # Delegate agent definitions symlinked into ~/.claude/agents/.
 AGENTS = tuple(sorted(path.name for path in (REPO_ROOT / "agents").glob("*.md")))
@@ -31,6 +33,10 @@ EXPECTED_LINKS = {
 EXPECTED_LINKS.update({
     Path(f"~/.codex/skills/{name}").expanduser(): REPO_ROOT / f"skills/shared/{name}"
     for name in CODEX_SHARED_SKILLS
+})
+EXPECTED_LINKS.update({
+    Path(f"~/.gemini/config/skills/{name}").expanduser(): REPO_ROOT / f"skills/shared/{name}"
+    for name in ANTIGRAVITY_SHARED_SKILLS
 })
 EXPECTED_LINKS.update({
     Path(f"~/.claude/skills/{name}").expanduser(): REPO_ROOT / f"skills/claude/{name}"

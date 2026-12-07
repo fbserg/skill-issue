@@ -28,7 +28,6 @@ copies under `~/.claude/skills/`, `~/.codex/skills/`, or `~/.claude/agents/`.
 mkdir -p ~/.claude/skills
 ln -sfn "$PWD/skills/claude/adversary"       ~/.claude/skills/adversary
 ln -sfn "$PWD/skills/claude/blitz"           ~/.claude/skills/blitz
-ln -sfn "$PWD/skills/claude/split"           ~/.claude/skills/split
 ln -sfn "$PWD/skills/claude/deep-research"   ~/.claude/skills/deep-research
 ln -sfn "$PWD/skills/claude/resolve-issue"   ~/.claude/skills/resolve-issue
 ln -sfn "$PWD/skills/claude/patchcue-resolve-issue" ~/.claude/skills/patchcue-resolve-issue
@@ -38,12 +37,13 @@ ln -sfn "$PWD/skills/claude/worth"           ~/.claude/skills/worth
 
 ### Shared (Claude)
 
-These are vendored/authored once under `skills/shared/` and installed for
-Claude only — do not duplicate them under `skills/claude/`.
+These are authored once under `skills/shared/`. Do not duplicate them under
+`skills/claude/`. `split` also installs for Codex and Antigravity below.
 
 ```bash
 mkdir -p ~/.claude/skills
 ln -sfn "$PWD/skills/shared/zero"                ~/.claude/skills/zero
+ln -sfn "$PWD/skills/shared/split"               ~/.claude/skills/split
 ```
 
 ### Codex
@@ -55,6 +55,14 @@ ln -sfn "$PWD/skills/codex/blitz"             ~/.codex/skills/blitz
 ln -sfn "$PWD/skills/codex/issue"              ~/.codex/skills/issue
 ln -sfn "$PWD/skills/codex/resolve-issue"      ~/.codex/skills/resolve-issue
 ln -sfn "$PWD/skills/shared/zero"              ~/.codex/skills/zero
+ln -sfn "$PWD/skills/shared/split"             ~/.codex/skills/split
+```
+
+### Antigravity
+
+```bash
+mkdir -p ~/.gemini/config/skills
+ln -sfn "$PWD/skills/shared/split" ~/.gemini/config/skills/split
 ```
 
 ### Agents
@@ -96,18 +104,21 @@ Claude `simplify-sweep` workflow.
 ```bash
 # Remove Claude skill symlinks
 rm ~/.claude/skills/adversary ~/.claude/skills/blitz
-rm ~/.claude/skills/deep-research ~/.claude/skills/split
+rm ~/.claude/skills/deep-research
 rm ~/.claude/skills/resolve-issue
 rm ~/.claude/skills/simplify-sweep
 rm ~/.claude/skills/worth
 
 # Remove shared skill symlinks (installed for Claude)
-rm ~/.claude/skills/zero
+rm ~/.claude/skills/zero ~/.claude/skills/split
 
 # Remove Codex skill symlinks
 rm ~/.codex/skills/adversarial-review ~/.codex/skills/blitz
 rm ~/.codex/skills/issue
-rm ~/.codex/skills/resolve-issue ~/.codex/skills/zero
+rm ~/.codex/skills/resolve-issue ~/.codex/skills/zero ~/.codex/skills/split
+
+# Remove Antigravity skill symlinks
+rm ~/.gemini/config/skills/split
 
 # Remove agent symlinks
 rm ~/.claude/agents/explore-mid.md

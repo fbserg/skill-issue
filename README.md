@@ -39,7 +39,6 @@ cd skill-issue
 |---|---|
 | [`adversary`](skills/claude/adversary/SKILL.md) | Cross-model red-team: sends a plan or diff to Codex (GPT) for an adversarial pass before committing. |
 | [`blitz`](skills/claude/blitz/SKILL.md) | Lightweight executor for ad-hoc lanes: parallel worktrees, no pipeline ceremony. Owns all batches, filed or not. |
-| [`split`](skills/claude/split/SKILL.md) | Investigates a big task and files it as sub-issues, one fresh context and one disjoint file set each. Writes no code. |
 | [`deep-research`](skills/claude/deep-research/SKILL.md) | Opus-planned multi-source research with disconfirmation lens, GRADE evidence tiers, and a saturation loop. |
 | [`resolve-issue`](skills/claude/resolve-issue/SKILL.md) | One issue to review-ready PR in a worktree; never merges. Bounces an oversized issue to /split. |
 | [`patchcue-resolve-issue`](skills/claude/patchcue-resolve-issue/SKILL.md) | PatchCue worker workflow for Claude Code; same marked plan/outcome protocol as the Codex `resolve-issue` skill. |
@@ -49,11 +48,12 @@ cd skill-issue
 Claude skills remain available for Claude Code. Codex uses the separate
 `skills/codex/` tree so tool names and workflow assumptions stay runtime-native.
 
-### Shared (`skills/shared/`) — installed for Claude
+### Shared (`skills/shared/`) — installed for Claude; `split` also for Codex and Antigravity
 
 | Skill | Description |
 |---|---|
 | [`zero`](skills/shared/zero/SKILL.md) | Integrate active work and draft PRs, preserve parked work, clean merged branches, push. |
+| [`split`](skills/shared/split/SKILL.md) | Investigates a big task and files it as sub-issues, one fresh context and one disjoint file set each. Writes no code. |
 
 ## Routing an issue
 
