@@ -59,7 +59,6 @@ Standalone hooks. They started as copies of the live set and are not synced.
 |---|---|---|---|
 | pretool-bash | `hooks/claude/pretool-bash.sh` | PreToolUse | Block destructive Bash, worktree escapes, and bare `git stash` on a dirty tree. |
 | caffeinate | `hooks/claude/caffeinate.sh` | SessionStart | Keep a Mac awake while the session lives. |
-| confetti-gate | `hooks/claude/confetti-gate.sh` | Stop | Fire Raycast confetti after a successful deploy/push. macOS + Raycast only. |
 
 Per-hook `settings.json` snippets and excluded personal plumbing: `hooks/claude/README.md`
 
@@ -100,12 +99,12 @@ See [the category guide](tools/herdr/README.md) for installation scope and limit
 | File | TLDR |
 |---|---|
 | `docs/install.md` | Full install instructions with symlink commands for Claude, Codex, and hooks. |
+| `docs/launch-guard.md` | `scripts/launch-guard.sh`: refuses a second CLI-agent launch with the same prompt in the same checkout while the first still runs. |
 | `docs/publication-checklist.md` | Checklist for publishing new skills or hooks to this repo. |
 | `docs/subagent-model-effort.md` | How to pin model AND effort for subagents via named agent types — built-ins inherit session effort; `model:` alone is not enough. Ships with `agents/`. |
 | `docs/workflow-template.md` | Copy-paste `Workflow` script template: `agentType`-pinning helper, capability pre-check before fan-out, rate-limit fallback (consecutive-null stop, no retry loop), named zero-output wave summary, `schema` example. |
 | `docs/DECISIONS.md` | Durable rulings ledger. Lanes write `docs/decisions/<slug>.md` instead of editing it directly; `scripts/merge-decisions.py` folds them in at close-out. |
 | `docs/codex-subagent-model-routing.md` | Codex custom-agent model routing with live-catalog selection and rollout-based verification; records current cold-discovery failures instead of trusting self-reports. |
-| `docs/single-serving-site-host.md` | Host a pile of one-off static pages on one Cloudflare Worker + `public/` dir: push-to-deploy, custom domain, an authenticated POST endpoint for posting pages without a commit, and a code-listed index. Full wrangler.toml + Worker skeleton + deploy hook + post/delete CLIs. |
 
 ---
 

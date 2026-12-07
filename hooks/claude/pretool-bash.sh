@@ -1,8 +1,5 @@
 #!/usr/bin/env bash
 # PreToolUse hook for Bash commands: catastrophic/destructive blocks (exit 2 = block).
-# 2026-09-06 subtraction: pre-push gate moved to each JS repo's .githooks/pre-push
-# (covers Codex too); hold-merge guard deleted (8 real blocks vs 44 blind refusals
-# in 90 days). 2026-08-07: heartwood VM guards moved to heartwood/.claude/hooks/.
 set -euo pipefail
 
 INPUT=$(cat)
@@ -18,9 +15,8 @@ fi
 
 # Worktree escape guard: a session isolated in .claude/worktrees/<name> must
 # not use Bash to cd, redirect, or otherwise write into the shared checkout
-# by absolute path — Edit/Write/git-tool calls already refuse this, Bash did
-# not (observed this session: `cd /Users/serg/projects/skill-issue && python3
-# ...` silently wrote into the shared checkout from a worktree agent). Reads
+# by absolute path. Edit/Write/git-tool calls already refuse this, but a Bash
+# `cd <shared checkout> && ...` writes there silently. Reads
 # of the shared checkout (git -C <root> diff/log/status, cat, grep, ls, …)
 # stay allowed — an agent legitimately diffs against the main checkout.
 WORKTREE_PWD="${CLAUDE_PROJECT_DIR:-$PWD}"
@@ -67,7 +63,7 @@ if echo "$COMMAND" | grep -qE '(^|[;&|[:space:]])git[[:space:]]+stash\b' && ! ec
   fi
 fi
 
-# Projects dir is backed up — allow rm freely within it ($HOME-relative: /Users/serg on the Mac, /home/ubuntu on the VM)
+# Projects dir is backed up, so allow rm freely within it.
 PROJECTS_DIR="$HOME/projects/"
 if echo "$COMMAND" | grep -qE '^rm\b' && echo "$COMMAND" | grep -qF "$PROJECTS_DIR" && ! echo "$COMMAND" | grep -qF "$PROJECTS_DIR.." ; then
   exit 0
@@ -78,8 +74,8 @@ BLOCKED_RE='rm -rf (/|~|\$HOME|/Users|/System|/Library|/Applications|\.\s*$|\*\s
 
 # BLOCKED_RE's `/` alternative is a bare prefix (no anchor after it), so it
 # matches the first "/" of ANY absolute path right after `rm -rf ` — meaning
-# `rm -rf /tmp/x` trips it exactly like `rm -rf /` does. Measured 2026-08
-# (fbserg/etc#44): ~90% of a 25-command false-positive sample were safe
+# `rm -rf /tmp/x` trips it exactly like `rm -rf /` does. In a 25-command
+# false-positive sample, ~90% were safe
 # scratch-dir cleanups under /tmp, /private/tmp (its resolved form), or
 # /var/folders (macOS $TMPDIR) — including over ssh. Strip those path
 # occurrences to an opaque token before running BLOCKED_RE against them, so
@@ -96,7 +92,7 @@ if echo "$BLOCKED_CHECK_CMD" | grep -qiE "$BLOCKED_RE"; then
 fi
 
 # The two blocks below protect a macOS workstation (its /etc, launchd plists, and the TCC
-# per-app popup storm). On a Linux VM (oracle-dev and friends) the session owns the box with
+# per-app popup storm). On a Linux VM the session usually owns the box with
 # passwordless sudo and there is no TCC: system-path commands like `update-locale` or
 # `cat /etc/default/locale` are the job, not a hazard. Both blocks are Darwin-only.
 HOST_OS="$(uname -s 2>/dev/null || echo unknown)"
@@ -130,6 +126,6 @@ if [[ "$HOST_OS" == Darwin ]] \
   echo "BLOCKED: whole-disk/whole-home filesystem walk. Scanning / or \$HOME enters every app's protected data directory and triggers a macOS TCC popup per app (\"… would like to access data from other apps\") — hundreds of them, one Allow each." >&2
   echo "Scope it (~/projects, a specific repo), or prune the protected dirs, e.g.:" >&2
   echo "  bfs ~ -name 'X*' -not -path '*/Library/*' -not -path '*/.Trash/*'" >&2
-  echo "  find /Users/serg/projects -type d -name X" >&2
+  echo "  find ~/projects -type d -name X" >&2
   exit 2
 fi

@@ -11,15 +11,13 @@ settings file serves macOS and Linux:
 |---|---|---|
 | `pretool-bash.sh` | PreToolUse (`Bash`) | Blocks catastrophic commands (recursive delete of `/` or `~`, force-push to main, dropping tables, …), foreground `sleep N && …`, whole-disk or whole-home `find` (macOS TCC popup storm), Bash writes that escape an isolated worktree into the shared checkout, and bare `git stash` on a dirty tree. `rm` inside `$HOME/projects` is always allowed. |
 | `caffeinate.sh` | SessionStart | `caffeinate -i -w <claude pid>`, self-releasing; no-op off macOS. |
-| `confetti-gate.sh` | Stop (async) | Raycast confetti once after a successful main push (the push recipe touches `~/.claude/.confetti-pending`). |
 
 ```json
 "hooks": {
   "PreToolUse": [
     {"matcher": "Bash",           "hooks": [{"type": "command", "command": "$HOME/.claude/hooks/pretool-bash.sh", "timeout": 15}]}
   ],
-  "SessionStart": [{"hooks": [{"type": "command", "command": "$HOME/.claude/hooks/caffeinate.sh", "timeout": 10}]}],
-  "Stop":         [{"hooks": [{"type": "command", "command": "$HOME/.claude/hooks/confetti-gate.sh", "timeout": 10, "async": true}]}]
+  "SessionStart": [{"hooks": [{"type": "command", "command": "$HOME/.claude/hooks/caffeinate.sh", "timeout": 10}]}]
 }
 ```
 

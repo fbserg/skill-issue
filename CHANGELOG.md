@@ -4,6 +4,11 @@ All notable changes to this project will be documented here.
 
 ## Unreleased
 
+- Removed `confetti-gate.sh`, `docs/rtk-tombstone.md`,
+  `docs/single-serving-site-host.md` and `docs/skill-slicing.md`. Pruned
+  `docs/DECISIONS.md` to the rulings that still govern the repo. Dropped
+  machine-specific paths and history notes from `pretool-bash.sh`.
+
 - Added shared `dot-screenshots` for Claude, Codex and Antigravity: a
   Hammerspoon module takes a full-screen screenshot per 10 minutes of active
   Dot use, and the skill removes only the shots the micro1 daily report would

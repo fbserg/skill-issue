@@ -107,7 +107,6 @@ Three standalone Claude Code hooks in [`hooks/claude/`](hooks/claude/). They sta
 |---|---|
 | [`pretool-bash.sh`](hooks/claude/pretool-bash.sh) | Block destructive Bash commands (recursive delete of system paths, force-push to main, `git reset --hard`, dropping tables), Bash writes that escape an isolated worktree, and bare `git stash` on a dirty tree. |
 | [`caffeinate.sh`](hooks/claude/caffeinate.sh) | Keep a Mac awake while the Claude session lives. No-op elsewhere. |
-| [`confetti-gate.sh`](hooks/claude/confetti-gate.sh) | Fire Raycast confetti after a successful main push. macOS + Raycast only. |
 
 See [`hooks/claude/README.md`](hooks/claude/README.md) for `settings.json` snippets and what was removed.
 
