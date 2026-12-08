@@ -4,6 +4,9 @@ All notable changes to this project will be documented here.
 
 ## Unreleased
 
+- `dot-shots.lua` waits until the Dot chat has been in front for 10 seconds
+  before a shot.
+
 - `dot-shots.lua` can count all time the ChatGPT app is open with the
   `dotShots.count` Hammerspoon setting set to `open`.
 

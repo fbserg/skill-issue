@@ -1,5 +1,5 @@
 -- Count foreground time in ChatGPT, and after each random 5 to 10 minutes of it capture the
--- display once the Dot chat is in front. Set `tab` to your Dot's name if you renamed it.
+-- display once the Dot chat has been in front for 10 seconds. Set `tab` to your Dot's name if you renamed it.
 -- To count all time the ChatGPT app is open, even in the background, run once in the
 -- Hammerspoon console:  hs.settings.set("dotShots.count", "open")
 --
@@ -15,7 +15,8 @@
 --      allow Hammerspoon to control Chrome when macOS asks.
 local bundle = "com.openai.codex"
 local tab = "Dot"
-local tick = 15
+local tick = 5
+local settle = 10
 local gap = { 300, 600 }
 local root = os.getenv("HOME") .. "/Pictures/Dot"
 
@@ -88,8 +89,14 @@ local function step()
         M.pending = true
         M.due = nextDue(after)
     end
-    -- The focused window title starts with the name of the open chat.
-    if M.pending and window and window:title():find(tab, 1, true) == 1 then
+    -- The focused window title starts with the name of the open chat. Wait for the screen
+    -- to settle after a switch to Dot.
+    if window and window:title():find(tab, 1, true) == 1 then
+        M.dotSince = M.dotSince or hs.timer.secondsSinceEpoch()
+    else
+        M.dotSince = nil
+    end
+    if M.pending and M.dotSince and hs.timer.secondsSinceEpoch() - M.dotSince >= settle then
         -- Without the permission macOS returns only the wallpaper.
         if not hs.screenRecordingState() then
             hs.alert.show("Dot screenshot skipped: grant Screen Recording to Hammerspoon", 10)
