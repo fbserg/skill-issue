@@ -36,7 +36,11 @@ local function show(dir, seconds)
     for name in hs.fs.dir(dir) do
         if name:match("%.png$") then shots = shots + 1 end
     end
-    M.menu:setTitle(string.format("Dot %dm · %d📸", seconds // 60, shots))
+    -- Shots include the menu bar, so the title stays cryptic: full hours, then a pie for
+    -- the current hour in quarters. The menu spells it out.
+    local pies = { "○", "◔", "◑", "◕" }
+    M.menu:setTitle(string.format("%d%s", seconds // 3600, pies[seconds % 3600 // 900 + 1]))
+    M.summary = string.format("%dh %02dm in ChatGPT · %d shots", seconds // 3600, seconds % 3600 // 60, shots)
 end
 
 -- Returns the focused ChatGPT window, or nil when ChatGPT is not in front.
@@ -96,9 +100,11 @@ end
 
 hs.fs.mkdir(root)
 M.menu = hs.menubar.new()
-M.menu:setTitle("Dot")
+M.menu:setTitle("0○")
+M.summary = "No ChatGPT time yet"
 M.menu:setMenu(function()
     return {
+        { title = M.summary, disabled = true },
         { title = "Open today's screenshots", fn = function()
             local dir = root .. "/" .. os.date("%Y-%m-%d")
             hs.execute("/usr/bin/open " .. (hs.fs.attributes(dir) and dir or root))
@@ -112,7 +118,7 @@ end
 M.timer = hs.timer.doEvery(tick, function()
     local ok, err = pcall(step)
     if not ok then
-        M.menu:setTitle("Dot ⚠️")
+        M.menu:setTitle("⚠️")
         hs.alert.show("Dot screenshot failed: " .. tostring(err), 10)
     end
 end)

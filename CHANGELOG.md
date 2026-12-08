@@ -4,6 +4,9 @@ All notable changes to this project will be documented here.
 
 ## Unreleased
 
+- `dot-shots.lua` shows a cryptic menu-bar title, full hours plus a quarter-hour
+  pie, and puts exact time and the shot count in its menu.
+
 - `dot-shots.lua` spaces shots by a random 5 to 10 minutes of ChatGPT time
   instead of a fixed five.
 

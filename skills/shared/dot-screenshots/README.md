@@ -61,7 +61,7 @@ The micro1 Daily Activity Log asks for 3–4 screenshots of your Dot work per ho
 
 ### Check it works
 
-The menu bar shows **Dot**. After 5 to 10 minutes of work in Dot it reads something like `Dot 7m · 1📸`, and the shot is in today's folder. Click the item to open the folder. If you get an alert about Screen Recording, step 4 is not done yet.
+The menu bar shows `0○`: full hours of ChatGPT time today, then a pie that fills by quarter hour (`1◑` is 1h 30m to 1h 45m). The shots include the menu bar, so it stays cryptic. Click it for exact time, the shot count and today's folder. The first shot lands after 5 to 10 minutes of work in Dot. If you get an alert about Screen Recording, step 4 is not done yet.
 
 ## Daily use
 
