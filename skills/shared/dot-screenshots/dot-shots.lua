@@ -40,10 +40,16 @@ local function show(dir, seconds)
     for name in hs.fs.dir(dir) do
         if name:match("%.png$") then shots = shots + 1 end
     end
-    -- Shots include the menu bar, so the title stays cryptic: full hours, then a pie for
-    -- the current hour in quarters. The menu spells it out.
-    local pies = { "○", "◔", "◑", "◕" }
-    M.menu:setTitle(string.format("%d%s", seconds // 3600, pies[seconds % 3600 // 900 + 1]))
+    -- Shots include the menu bar, so the title stays cryptic: braille cells that fill one
+    -- dot per quarter hour, bottom up, left column then right, so each cell holds 2 hours.
+    -- The menu spells it out.
+    local quarters, title = seconds // 900, ""
+    repeat
+        local bits = 0
+        for i = 1, math.min(quarters, 8) do bits = bits | ({ 0x40, 0x04, 0x02, 0x01, 0x80, 0x20, 0x10, 0x08 })[i] end
+        title, quarters = title .. utf8.char(0x2800 + bits), quarters - 8
+    until quarters < 0
+    M.menu:setTitle(title)
     M.summary = string.format("%dh %02dm in ChatGPT · %d shots", seconds // 3600, seconds % 3600 // 60, shots)
 end
 
@@ -115,7 +121,7 @@ end
 
 hs.fs.mkdir(root)
 M.menu = hs.menubar.new()
-M.menu:setTitle("0○")
+M.menu:setTitle(utf8.char(0x2800))
 M.summary = "No ChatGPT time yet"
 M.menu:setMenu(function()
     return {
