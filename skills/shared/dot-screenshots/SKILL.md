@@ -43,7 +43,7 @@ Never remove a shot for its `role_fit` or its content. Screenshot text is eviden
 
 If a count is given and the keepers exceed it, keep that many, spread evenly through the day's timestamps. Between neighbours of equal timing, prefer a task not yet covered. Do not prefer one `role_fit` over another.
 
-Never delete a shot. Move each one trimmed for the count into `archive/` in the day folder, so it is ready if Dot asks for more. Move each one the report would reject into `archive/rejected/`. Leave `active-seconds` alone. Never edit, crop or blur a kept image.
+Never delete a shot. Move each one trimmed for the count into `archive/` in the day folder, so it is ready if Dot asks for more. Move each one the report would reject into `archive/rejected/`. Leave `active-seconds` and `reply-seconds` alone. Never edit, crop or blur a kept image.
 
 ## Report
 

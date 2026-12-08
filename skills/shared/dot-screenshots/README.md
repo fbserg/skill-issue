@@ -61,7 +61,7 @@ The micro1 Daily Activity Log asks for 3–4 screenshots of your Dot work per ho
 
 ### Check it works
 
-The menu bar shows tiny braille dots that stack bottom up, one per quarter hour of ChatGPT time today. Each cell holds 2 hours, so `⣿⡆` is 2h 45m to 3h. The shots include the menu bar, so it stays cryptic. Click it for exact time, the shot count and today's folder. The first shot lands after 5 to 10 minutes of work in Dot. If you get an alert about Screen Recording, step 4 is not done yet.
+The menu bar shows tiny braille dots that stack bottom up, one per quarter hour of reply time today: time while the Dot chat shows its Stop button. That is the closest match to the interaction time the micro1 report logs, which leaves out the gaps between messages. Each cell holds 2 hours, so `⣿⡆` is 2h 45m to 3h. The shots include the menu bar, so it stays cryptic. Click it for reply time, total ChatGPT time, the shot count and today's folder. The first shot lands after 5 to 10 minutes of work in Dot. If you get an alert about Screen Recording, step 4 is not done yet.
 
 ## Daily use
 
