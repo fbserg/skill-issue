@@ -73,7 +73,7 @@ The menu bar shows `0○`: full hours of ChatGPT time today, then a pie that fil
    - Any other agent: "Clean up my Dot screenshots. Job title Business Systems Developer, count 12."
 4. Upload the shots left in `~/Pictures/Dot/<date>/`. The workspace screenshot Dot asks for first is separate. Take it by hand with the workspace picker open.
 
-Removed shots go to the macOS Trash, so you can put one back.
+Nothing is deleted. Valid shots cut for the count go to `archive/` in the day folder. Pull from there if Dot asks for more. Shots the report would reject go to `archive/rejected/`.
 
 ## Settings
 
