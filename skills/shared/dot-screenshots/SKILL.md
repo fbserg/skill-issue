@@ -1,6 +1,6 @@
 ---
 name: dot-screenshots
-description: Prepare a day's Dot activity screenshots for the micro1 Daily Activity Log. Moves out shots the report would reject anyway, trims to the count Dot asks for with an even spread across the day, and reports role fit and sensitive content without acting on them. Use for "clean up screenshots" or before /dailyreport.
+description: Prepare a day's Dot activity screenshots for the micro1 Daily Activity Log. Moves out shots the report would reject anyway, trims to the count Dot asks for with an even spread across the day, and reports role fit without acting on it. Use for "clean up screenshots" or before /dailyreport.
 metadata:
   dependencies:
     - Hammerspoon with dot-shots.lua from this folder (see README.md)
@@ -28,7 +28,6 @@ Make 1600 px review copies (`sips -Z 1600`) in a scratch folder, so the original
 - `task`: a few words naming the visible task
 - `role_fit`: `aligned`, `other` or `insufficient_detail` against the job title, judged as the report judges a recorded interaction
 - `duplicate_of`: the earlier file it repeats, if any
-- `sensitive`: `yes` when client names, customer data, credentials or personal details are readable
 
 Dot is a ChatGPT conversation in the micro1 workspace, in the ChatGPT app or a chatgpt.com tab. Remove a shot only when the report would not count it:
 
@@ -48,4 +47,4 @@ Never delete a shot. Move each one trimmed for the count into `archive/` in the 
 
 Give the kept count, each removed file with its one-line reason, and any shortfall. Without a count, measure the shortfall against 3 per started hour in `active-seconds`. That is an estimate, since Dot sets the real minimum from its own records.
 
-Show the `role_fit` mix of the kept shots, so the expert sees what the report will likely find. List kept shots marked `sensitive`. Leaving one out of the upload is the expert's call under their confidentiality obligations. Count any removal against the minimum.
+Show the `role_fit` mix of the kept shots, so the expert sees what the report will likely find.
