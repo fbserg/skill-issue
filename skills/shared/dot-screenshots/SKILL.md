@@ -64,4 +64,4 @@ Role: <role>
 Attached: the workspace screenshot first, then <n> activity screenshots.
 ```
 
-Find the workspace screenshot: the newest image from the day in `~/Pictures/Dot/` outside the day folders. If there is none, tell the expert to take one with the Dot chat and the workspace name visible. Open the day folder in Finder. Tell the expert to paste the message in the Dot chat and attach the workspace screenshot and the kept shots.
+Find the workspace screenshot: the newest image from the day in `~/Pictures/Dot/` outside the day folders. Copy it into the day folder as `0-workspace.png`, so it sorts first. If there is none, tell the expert to take one with the Dot chat and the workspace name visible. Dot cannot read the Mac, so the expert drags the files in. Open the day folder in Finder with every `.png` selected (AppleScript `select` on the folder's png files), so one drag carries them all. Tell the expert to paste the message, then drag the selection into the Dot chat.

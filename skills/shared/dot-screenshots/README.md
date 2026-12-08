@@ -73,7 +73,7 @@ The menu bar shows tiny braille dots that stack bottom up, one per quarter hour 
    - Any other agent: "Clean up my Dot screenshots."
 
    The first run asks for your M1 email, work account, company and role, and saves them in `~/Pictures/Dot/report-details.md`. It keeps 4 shots per started hour. Add Dot's number to keep a different count, such as `/dot-screenshots 12`.
-4. The agent copies a ready message to your clipboard and opens the day's folder. Paste the message in your Dot chat and attach the workspace screenshot and the shots in the folder. Dot skips the questions you already answered.
+4. The agent copies a ready message to your clipboard and opens the day's folder with the workspace screenshot and every kept shot selected. Paste the message in your Dot chat, then drag the selection in. Dot skips the questions you already answered.
 
 Nothing is deleted. Valid shots cut for the count go to `archive/` in the day folder. Pull from there if Dot asks for more. Shots the report would reject go to `archive/rejected/`.
 
