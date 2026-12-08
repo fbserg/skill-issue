@@ -1,5 +1,5 @@
--- Count foreground time in ChatGPT, and per five minutes of it capture the display once the
--- Dot chat is in front. Set `tab` to your Dot's name if you renamed it.
+-- Count foreground time in ChatGPT, and after each random 5 to 10 minutes of it capture the
+-- display once the Dot chat is in front. Set `tab` to your Dot's name if you renamed it.
 --
 -- Shots land in ~/Pictures/Dot/<YYYY-MM-DD>/ by this computer's local date. A menu-bar item
 -- shows the day's Dot minutes and shot count, and opens the folder.
@@ -14,10 +14,14 @@
 local bundle = "com.openai.codex"
 local tab = "Dot"
 local tick = 15
-local every = 300
+local gap = { 300, 600 }
 local root = os.getenv("HOME") .. "/Pictures/Dot"
 
 local M = { pending = false }
+
+local function nextDue(seconds)
+    return seconds + math.random(gap[1], gap[2])
+end
 
 local function activeSeconds(dir)
     local file = io.open(dir .. "/active-seconds")
@@ -63,7 +67,15 @@ local function step()
     local file = assert(io.open(dir .. "/active-seconds", "w"))
     file:write(after)
     file:close()
-    if after // every > before // every then M.pending = true end
+    -- The due time lives in memory, so a reload or a new day draws a fresh gap.
+    if M.day ~= day then
+        M.day = day
+        M.due = nextDue(before)
+    end
+    if after >= M.due then
+        M.pending = true
+        M.due = nextDue(after)
+    end
     -- The focused window title starts with the name of the open chat.
     if M.pending and window:title():find(tab, 1, true) == 1 then
         -- Without the permission macOS returns only the wallpaper.
