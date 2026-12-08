@@ -1,8 +1,10 @@
 -- Count foreground time in ChatGPT, and after each random 5 to 10 minutes of it capture the
 -- display once the Dot chat is in front. Set `tab` to your Dot's name if you renamed it.
+-- To count all time the ChatGPT app is open, even in the background, run once in the
+-- Hammerspoon console:  hs.settings.set("dotShots.count", "open")
 --
 -- Shots land in ~/Pictures/Dot/<YYYY-MM-DD>/ by this computer's local date. A menu-bar item
--- shows the day's Dot minutes and shot count, and opens the folder.
+-- shows the day's hours as a quarter-hour pie, and its menu has exact time and the folder.
 --
 -- Install:
 --   1. brew install --cask hammerspoon, then open Hammerspoon.
@@ -17,7 +19,8 @@ local tick = 15
 local gap = { 300, 600 }
 local root = os.getenv("HOME") .. "/Pictures/Dot"
 
-local M = { pending = false }
+local M = { pending = false, count = hs.settings.get("dotShots.count") or "front" }
+assert(M.count == "front" or M.count == "open", "dotShots.count must be front or open")
 
 local function nextDue(seconds)
     return seconds + math.random(gap[1], gap[2])
@@ -44,9 +47,13 @@ local function show(dir, seconds)
 end
 
 -- Returns the focused ChatGPT window, or nil when ChatGPT is not in front.
-local function chatWindow()
+local function unlocked()
     local session = hs.caffeinate.sessionProperties()
-    if not session or not session.kCGSSessionOnConsoleKey or session.CGSSessionScreenIsLocked then return end
+    return session and session.kCGSSessionOnConsoleKey and not session.CGSSessionScreenIsLocked
+end
+
+local function chatWindow()
+    if not unlocked() then return end
     local window = hs.window.focusedWindow()
     if not window or not window:isVisible() then return end
     local id = window:application():bundleID()
@@ -61,7 +68,8 @@ end
 
 local function step()
     local window = chatWindow()
-    if not window then return end
+    local counting = window or (M.count == "open" and unlocked() and hs.application.get(bundle))
+    if not counting then return end
     local day = os.date("%Y-%m-%d")
     local dir = root .. "/" .. day
     hs.fs.mkdir(root)
@@ -81,7 +89,7 @@ local function step()
         M.due = nextDue(after)
     end
     -- The focused window title starts with the name of the open chat.
-    if M.pending and window:title():find(tab, 1, true) == 1 then
+    if M.pending and window and window:title():find(tab, 1, true) == 1 then
         -- Without the permission macOS returns only the wallpaper.
         if not hs.screenRecordingState() then
             hs.alert.show("Dot screenshot skipped: grant Screen Recording to Hammerspoon", 10)

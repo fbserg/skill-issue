@@ -4,7 +4,7 @@ The micro1 Daily Activity Log asks for 3–4 screenshots of your Dot work per ho
 
 ## What it does
 
-- `dot-shots.lua` runs in Hammerspoon and counts the time ChatGPT is in front (the app or a chatgpt.com tab in Chrome), including time spent waiting for a response. After each random 5 to 10 minutes of that time it captures the display that holds ChatGPT, at the next moment your Dot chat is open. If you renamed your Dot, set `tab` at the top of the file to its name. Shots stay on your Mac in `~/Pictures/Dot/<date>/`.
+- `dot-shots.lua` runs in Hammerspoon and counts the time ChatGPT is in front (the app or a chatgpt.com tab in Chrome), including time spent waiting for a response. To count all time the ChatGPT app is open, even behind other apps, run `hs.settings.set("dotShots.count", "open")` once in the Hammerspoon console and reload. Shots still wait for the Dot chat to be in front. After each random 5 to 10 minutes of that time it captures the display that holds ChatGPT, at the next moment your Dot chat is open. If you renamed your Dot, set `tab` at the top of the file to its name. Shots stay on your Mac in `~/Pictures/Dot/<date>/`.
 - The `dot-screenshots` skill removes the shots the report would reject anyway: no Dot work on screen, workspace or settings screens, the wrong day, and duplicates. It then trims to the count Dot asks for, spread evenly across the day.
 
 ## What it does not do
