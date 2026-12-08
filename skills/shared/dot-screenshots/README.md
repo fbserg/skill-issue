@@ -66,12 +66,14 @@ The menu bar shows `0○`: full hours of ChatGPT time today, then a pie that fil
 ## Daily use
 
 1. Work in Dot as usual. Leave Hammerspoon running.
-2. Run `/dailyreport` in Dot. When it asks for activity screenshots ("attach 9–12"), note the upper number.
-3. Ask your agent to clean up the screenshots with your job title and that number:
-   - Claude Code: `/dot-screenshots Business Systems Developer 12`
-   - Codex: `$dot-screenshots Business Systems Developer 12`
-   - Any other agent: "Clean up my Dot screenshots. Job title Business Systems Developer, count 12."
-4. Upload the shots left in `~/Pictures/Dot/<date>/`. The workspace screenshot Dot asks for first is separate. Take it by hand with the workspace picker open.
+2. Take one screenshot with the Dot chat and the workspace name visible, and save it in `~/Pictures/Dot/`.
+3. At the end of the day, ask your agent to clean up the screenshots:
+   - Claude Code: `/dot-screenshots`
+   - Codex: `$dot-screenshots`
+   - Any other agent: "Clean up my Dot screenshots."
+
+   The first run asks for your M1 email, work account, company and role, and saves them in `~/Pictures/Dot/report-details.md`. It keeps 4 shots per started hour. Add Dot's number to keep a different count, such as `/dot-screenshots 12`.
+4. The agent copies a ready message to your clipboard and opens the day's folder. Paste the message in your Dot chat and attach the workspace screenshot and the shots in the folder. Dot skips the questions you already answered.
 
 Nothing is deleted. Valid shots cut for the count go to `archive/` in the day folder. Pull from there if Dot asks for more. Shots the report would reject go to `archive/rejected/`.
 

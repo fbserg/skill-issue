@@ -15,9 +15,11 @@ The report's own rules decide validity. Read them from `~/Pictures/Dot/reporting
 
 ## Inputs
 
-- **Job title**: the role the expert gives the report. Ask once if it is missing.
+Report details live in `~/Pictures/Dot/report-details.md`: M1 email, work account (an address or `same`), company and role. If the file is missing or a field is empty, ask once and save the answers there.
+
+- **Role**: from the details file unless the expert names one.
 - **Day**: today unless named.
-- **Count**: optional. Use the upper number Dot asked for ("attach 9–12" means 12).
+- **Count**: the upper number Dot asked for ("attach 9–12" means 12). Without one, use 4 per started hour in `active-seconds`.
 
 ## Review
 
@@ -26,7 +28,7 @@ Make 1600 px review copies (`sips -Z 1600`) in a scratch folder, so the original
 - `verdict`: `keep` or `remove`
 - `reason`: one short line, with no quoted private content
 - `task`: a few words naming the visible task
-- `role_fit`: `aligned`, `other` or `insufficient_detail` against the job title, judged as the report judges a recorded interaction
+- `role_fit`: `aligned`, `other` or `insufficient_detail` against the role, judged as the report judges a recorded interaction
 - `duplicate_of`: the earlier file it repeats, if any
 
 Dot is a ChatGPT conversation in the micro1 workspace, in the ChatGPT app or a chatgpt.com tab. Remove a shot only when the report would not count it:
@@ -45,6 +47,21 @@ Never delete a shot. Move each one trimmed for the count into `archive/` in the 
 
 ## Report
 
-Give the kept count, each removed file with its one-line reason, and any shortfall. Without a count, measure the shortfall against 3 per started hour in `active-seconds`. That is an estimate, since Dot sets the real minimum from its own records.
+Give the kept count, each removed file with its one-line reason, and any shortfall against the count.
 
 Show the `role_fit` mix of the kept shots, so the expert sees what the report will likely find.
+
+## Hand-off
+
+Dot's reporting skill uses answers given up front and asks only for what is missing. Copy one message to the clipboard with `pbcopy`:
+
+```
+/dailyreport
+M1 email: <m1 email>
+Work account: <work account>
+Company: <company>
+Role: <role>
+Attached: the workspace screenshot first, then <n> activity screenshots.
+```
+
+Find the workspace screenshot: the newest image from the day in `~/Pictures/Dot/` outside the day folders. If there is none, tell the expert to take one with the Dot chat and the workspace name visible. Open the day folder in Finder. Tell the expert to paste the message in the Dot chat and attach the workspace screenshot and the kept shots.
