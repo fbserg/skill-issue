@@ -513,6 +513,8 @@ def process_file(
     """
     try:
         src_mtime = os.path.getmtime(src)
+    except FileNotFoundError:
+        raise
     except OSError as e:
         return f"error:stat src: {e}"
 
@@ -588,6 +590,8 @@ def process_file(
 
     try:
         source = src.open("rb")
+    except FileNotFoundError:
+        raise
     except OSError as e:
         return f"error:read: {e}"
 
@@ -637,8 +641,23 @@ def _process_file_safe(
     is the last line of defense so one poisoned line never costs every other
     source/file in the run its SUMMARY line.
     """
+    def archive(path: Path) -> str:
+        return process_file(path, dest, kind, force, dry_run, compress, archive_filter=archive_filter)
+
     try:
-        return process_file(src, dest, kind, force, dry_run, compress, archive_filter=archive_filter)
+        try:
+            return archive(src)
+        except FileNotFoundError:
+            # Codex can move a rollout between directory enumeration and open.
+            # Follow only that rollout and retain its original archive path.
+            codex = home_dir() / ".codex"
+            if (kind != "strip-codex" or not src.match("rollout-*.jsonl")
+                    or not src.is_relative_to(codex / "sessions")):
+                raise
+            moved = codex / "archived_sessions" / src.name
+            if moved.parent.is_symlink() or moved.is_symlink() or not moved.is_file():
+                raise
+            return archive(moved)
     except Exception as e:
         return f"error:{type(e).__name__}: {e}"
 

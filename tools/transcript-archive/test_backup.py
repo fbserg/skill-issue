@@ -1179,6 +1179,23 @@ class TestIntegration(unittest.TestCase):
             "TRANSCRIPT_ARCHIVE_MACHINE_ID": machine_id,
         }
 
+    def test_codex_moves_rollout_after_directory_scan(self):
+        root = self.fake_home / ".codex"
+        src = root / "sessions/2026/12/17/rollout-2026-12-17-session.jsonl"
+        src.parent.mkdir(parents=True)
+        src.write_bytes(b'{"text":"preserved"}\n')
+        listed = next(backup.iter_source_files(root / "sessions", "**/*.jsonl"))
+        moved = root / "archived_sessions" / src.name
+        moved.parent.mkdir()
+        src.rename(moved)
+        dest = self.archive / "codex" / src.relative_to(root)
+        with mock.patch.dict(os.environ, self._env()):
+            result = backup._process_file_safe(listed, dest, "strip-codex", False, False, True)
+            self.assertEqual(result, "added")
+            self.assertEqual(gzip.decompress(Path(str(dest) + ".gz").read_bytes()), moved.read_bytes())
+            moved.rename(moved.with_suffix(".elsewhere"))
+            self.assertTrue(backup._process_file_safe(listed, dest, "strip-codex", False, False).startswith("error:"))
+
     def test_missing_archive_dir_exit_2(self):
         env = dict(os.environ)
         env.pop("TRANSCRIPT_ARCHIVE_DIR", None)
