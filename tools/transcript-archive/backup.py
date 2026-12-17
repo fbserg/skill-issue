@@ -33,6 +33,7 @@ import fnmatch
 import getpass
 import gzip
 import hashlib
+import io
 import json
 import os
 import platform
@@ -42,10 +43,14 @@ import subprocess
 import sys
 import tempfile
 import time
+from collections.abc import Callable, Iterable
+from contextlib import nullcontext
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
+
+ArchiveFilter = Callable[[Iterable[bytes]], Iterable[bytes]]
 
 FREE_DISK_WARN_GB = 10
 LOG_ROTATE_MAX_BYTES = 5 * 1024 * 1024  # 5MB, single generation (.1)
@@ -190,6 +195,14 @@ def log(msg: str) -> None:
 
 
 def atomic_write_bytes(dest: Path, data: bytes, mtime: Optional[float] = None) -> None:
+    atomic_write_chunks(dest, (data,), mtime)
+
+
+def atomic_write_chunks(
+    dest: Path, chunks: Iterable[bytes], mtime: float | None, *,
+    compress: bool = False, minimum_size: int = 0,
+) -> bool:
+    """Publish only a complete stream that passes the uncompressed size guard."""
     dest.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp_name = tempfile.mkstemp(
         prefix=dest.name + ".", suffix=".tmp", dir=str(dest.parent)
@@ -197,15 +210,26 @@ def atomic_write_bytes(dest: Path, data: bytes, mtime: Optional[float] = None) -
     tmp_path = Path(tmp_name)
     try:
         with os.fdopen(fd, "wb") as f:
-            f.write(data)
+            # Keep the random temp name and the current time out of the gzip header.
+            stream = (
+                gzip.GzipFile(filename="", mode="wb", fileobj=f, compresslevel=GZIP_COMPRESSLEVEL, mtime=0)
+                if compress else nullcontext(f)
+            )
+            size = 0
+            with stream as output:
+                for chunk in chunks:
+                    output.write(chunk)
+                    size += len(chunk)
+            if size < minimum_size:
+                return False
             f.flush()
             os.fsync(f.fileno())
         if mtime is not None:
             os.utime(tmp_path, (mtime, mtime))
         os.replace(tmp_path, dest)
-    except OSError:
+        return True
+    finally:
         tmp_path.unlink(missing_ok=True)
-        raise
 
 
 # ---------------------------------------------------------------------------
@@ -403,19 +427,6 @@ def codex_strip_line(obj: object) -> bool:
 # ---------------------------------------------------------------------------
 
 
-def iter_raw_lines(data: bytes):
-    start = 0
-    n = len(data)
-    while start < n:
-        idx = data.find(b"\n", start)
-        if idx == -1:
-            yield data[start:n]
-            start = n
-        else:
-            yield data[start:idx + 1]
-            start = idx + 1
-
-
 def _split_line_ending(raw_line: bytes) -> tuple[bytes, bytes]:
     if raw_line.endswith(b"\r\n"):
         return raw_line[:-2], b"\r\n"
@@ -424,41 +435,30 @@ def _split_line_ending(raw_line: bytes) -> tuple[bytes, bytes]:
     return raw_line, b""
 
 
+def process_line(raw_line: bytes, strip_fn) -> bytes:
+    content, ending = _split_line_ending(raw_line)
+    if not content:
+        return raw_line
+    try:
+        obj = json.loads(content.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError, RecursionError):
+        return raw_line
+    try:
+        modified = strip_fn(obj)
+    except Exception:
+        # Preserve unfamiliar JSON shapes verbatim.
+        return raw_line
+    if modified:
+        try:
+            return json.dumps(obj, ensure_ascii=False).encode("utf-8") + ending
+        except (UnicodeEncodeError, ValueError):
+            # json.loads accepts lone UTF-16 surrogates that UTF-8 cannot encode.
+            return raw_line
+    return raw_line
+
+
 def process_lines(raw: bytes, strip_fn) -> bytes:
-    pieces = []
-    for raw_line in iter_raw_lines(raw):
-        content, ending = _split_line_ending(raw_line)
-        if not content:
-            pieces.append(raw_line)  # blank line -- nothing to parse
-            continue
-        try:
-            text = content.decode("utf-8")
-            obj = json.loads(text)
-        except (UnicodeDecodeError, json.JSONDecodeError, ValueError, RecursionError):
-            pieces.append(raw_line)  # unparseable -- copy verbatim, bytes exact
-            continue
-
-        try:
-            modified = strip_fn(obj)
-        except Exception:
-            # Never let a weird-but-valid JSON shape crash the run; treat it
-            # as unmodified and fall back to the byte-identical original.
-            modified = False
-
-        if modified:
-            try:
-                new_text = json.dumps(obj, ensure_ascii=False)
-                pieces.append(new_text.encode("utf-8") + ending)
-            except (UnicodeEncodeError, ValueError):
-                # Re-serialization can fail on content json.loads happily
-                # accepted (e.g. a lone UTF-16 surrogate escape) -- never let
-                # that crash the whole run; fall back to the byte-identical
-                # original line (any tombstone on this line is skipped, but
-                # every other line/file still gets processed).
-                pieces.append(raw_line)
-        else:
-            pieces.append(raw_line)  # byte-identical passthrough
-    return b"".join(pieces)
+    return b"".join(process_line(line, strip_fn) for line in io.BytesIO(raw))
 
 
 STRIP_FNS = {
@@ -470,72 +470,26 @@ STRIP_FNS = {
 # ---------------------------------------------------------------------------
 # gzip compression (optional, --compress)
 # ---------------------------------------------------------------------------
-#
-# Compression is a storage wrapper only: the bytes going into gzip are the
-# SAME processed bytes (stripped/tombstoned transcripts, raw copies) that
-# uncompressed mode would write. mtime=0 makes gzip.compress() deterministic
-# -- re-compressing identical content yields identical bytes, since the
-# gzip header would otherwise embed the current wall-clock time.
 
 GZIP_COMPRESSLEVEL = 6
 
 
-def gzip_compress_deterministic(data: bytes) -> bytes:
-    return gzip.compress(data, compresslevel=GZIP_COMPRESSLEVEL, mtime=0)
-
-
-def gzip_isize(gz_path: Path) -> int:
-    """Read the ISIZE footer: the last 4 bytes of a gzip file, little-endian,
-    the uncompressed size modulo 2**32. Good enough to compare against a
-    freshly-processed byte length for the keep-larger guard -- files here
-    top out around 106MB, nowhere near the 4GB wraparound.
-    """
-    with gz_path.open("rb") as f:
-        f.seek(-4, os.SEEK_END)
-        return int.from_bytes(f.read(4), "little")
-
-
-def validated_gzip_isize(gz_path: Path) -> int:
-    """gzip_isize(), but only after confirming `gz_path` is actually a
-    readable gzip stream. Trusting the trailing 4 bytes of ANY file at the
-    .gz path blind (no magic-byte check, no decompression) lets a truncated
-    or corrupted .gz -- left by a non-atomic write interrupted mid-way (a
-    crash, kill -9, disk-full, a sync-client conflict copy) -- report an
-    arbitrary huge "uncompressed size" from whatever garbage bytes happen to
-    sit at the end of the file. The keep-larger guard would then compare
-    every future run's real content against that garbage and conclude
-    "kept-larger" forever, silently and permanently wedging the corrupted
-    copy with no automated recovery short of a human noticing and re-running
-    with --force. Raises OSError on any validation failure so the caller's
-    existing OSError fallback (treat size as unknown, skip the guard, let
-    the corrupt copy be overwritten with correct new content) kicks in.
-    """
-    with gz_path.open("rb") as f:
+def existing_uncompressed_size(path: Path) -> int:
+    """Count bytes during validation. The gzip footer wraps at 4 GiB."""
+    if path.suffix != ".gz":
+        return path.stat().st_size
+    with path.open("rb") as f:
         magic = f.read(2)
     if magic != b"\x1f\x8b":
-        raise OSError(f"{gz_path}: not a gzip file (bad magic bytes {magic!r})")
-    # Full-stream decompress to catch a truncated/corrupted body that still
-    # happens to start with a valid magic + header. Costs a decompress pass
-    # over files that top out around 106MB -- acceptable since this only
-    # runs when mtime says the source grew and the keep-larger guard is
-    # about to make a permanent-until-noticed decision.
+        raise OSError(f"{path}: not a gzip file (bad magic bytes {magic!r})")
     try:
-        with gzip.open(gz_path, "rb") as gz:
-            while gz.read(1024 * 1024):
-                pass
+        with gzip.open(path, "rb") as gz:
+            size = 0
+            while block := gz.read(1024 * 1024):
+                size += len(block)
+            return size
     except (OSError, EOFError) as e:
-        raise OSError(f"{gz_path}: corrupt/truncated gzip stream: {e}") from e
-    return gzip_isize(gz_path)
-
-
-def existing_uncompressed_size(path: Path) -> int:
-    """Size to compare against a new processed-byte length for the
-    keep-larger guard, regardless of whether `path` is a plain copy or a
-    .gz -- lets the guard compare like-for-like across a format migration.
-    """
-    if path.suffix == ".gz":
-        return validated_gzip_isize(path)
-    return path.stat().st_size
+        raise OSError(f"{path}: corrupt/truncated gzip stream: {e}") from e
 
 
 # ---------------------------------------------------------------------------
@@ -544,7 +498,8 @@ def existing_uncompressed_size(path: Path) -> int:
 
 
 def process_file(
-    src: Path, dest: Path, kind: str, force: bool, dry_run: bool, compress: bool = False
+    src: Path, dest: Path, kind: str, force: bool, dry_run: bool, compress: bool = False,
+    *, archive_filter: ArchiveFilter | None = None,
 ) -> str:
     """Returns 'added', 'updated', 'skipped', 'kept-larger', or 'error:<msg>'.
 
@@ -624,38 +579,36 @@ def process_file(
                 return "skipped"
     action = "updated" if existing_dest is not None else "added"
 
+    minimum_size = 0
+    if existing_dest is not None and not force:
+        try:
+            minimum_size = existing_uncompressed_size(existing_dest)
+        except OSError:
+            pass  # Allow a new copy to replace a corrupt archive.
+
     try:
-        raw = src.read_bytes()
+        source = src.open("rb")
     except OSError as e:
         return f"error:read: {e}"
 
-    if kind == "raw":
-        processed = raw
-    else:
-        processed = process_lines(raw, STRIP_FNS[kind])
-
-    # Never let a newer-but-smaller source clobber a larger archived copy --
-    # transcript JSONL only grows within a session, so a shrink means the
-    # source was truncated, rewritten, or restored from an older state.
-    # Compared uncompressed-size to uncompressed-size, even across a format
-    # migration (existing_uncompressed_size reads the .gz ISIZE footer when
-    # the existing copy is compressed).
-    if existing_dest is not None and not force:
+    # The archive filter runs only on copies, after screenshot removal. Keep
+    # memory proportional to the largest record even for multi-GiB sessions.
+    with source:
+        lines = source
+        if kind != "raw":
+            strip_fn = STRIP_FNS[kind]
+            lines = (process_line(line, strip_fn) for line in source)
+        if archive_filter is not None:
+            lines = archive_filter(lines)
+        if dry_run:
+            return "kept-larger" if sum(map(len, lines)) < minimum_size else action
         try:
-            existing_size = existing_uncompressed_size(existing_dest)
-        except OSError:
-            existing_size = -1
-        if existing_size >= 0 and len(processed) < existing_size:
-            return "kept-larger"
-
-    if dry_run:
-        return action
-
-    try:
-        to_write = gzip_compress_deterministic(processed) if compress else processed
-        atomic_write_bytes(active_dest, to_write, mtime=src_mtime)
-    except OSError as e:
-        return f"error:write: {e}"
+            if not atomic_write_chunks(
+                active_dest, lines, src_mtime, compress=compress, minimum_size=minimum_size
+            ):
+                return "kept-larger"
+        except OSError as e:
+            return f"error:write: {e}"
 
     # The new-format write above already succeeded -- action is a success
     # regardless of what happens to the old-format leftover below. Don't
@@ -674,17 +627,18 @@ def process_file(
 
 
 def _process_file_safe(
-    src: Path, dest: Path, kind: str, force: bool, dry_run: bool, compress: bool = False
+    src: Path, dest: Path, kind: str, force: bool, dry_run: bool, compress: bool = False,
+    *, archive_filter: ArchiveFilter | None = None,
 ) -> str:
     """process_file(), but any uncaught exception degrades to a per-file
-    error instead of aborting the whole run. process_lines() already guards
+    error instead of aborting the whole run. process_line() already guards
     the individual failure modes we've found in the wild (malformed JSON,
     deeply-nested JSON, unpaired UTF-16 surrogates on re-serialization); this
     is the last line of defense so one poisoned line never costs every other
     source/file in the run its SUMMARY line.
     """
     try:
-        return process_file(src, dest, kind, force, dry_run, compress)
+        return process_file(src, dest, kind, force, dry_run, compress, archive_filter=archive_filter)
     except Exception as e:
         return f"error:{type(e).__name__}: {e}"
 
@@ -1237,7 +1191,7 @@ def parse_args(argv=None) -> argparse.Namespace:
     return args
 
 
-def main(argv=None) -> None:
+def main(argv=None, *, archive_filter: ArchiveFilter | None = None) -> None:
     args = parse_args(argv)
 
     archive_dir = resolve_archive_dir()
@@ -1267,7 +1221,8 @@ def main(argv=None) -> None:
             for src in iter_source_files(spec.src_root, spec.pattern):
                 dest = spec.dest_root / src.relative_to(spec.src_root)
                 result = _process_file_safe(
-                    src, dest, spec.kind, args.force, args.dry_run, args.compress
+                    src, dest, spec.kind, args.force, args.dry_run, args.compress,
+                    archive_filter=archive_filter,
                 )
                 apply_result(result, src, counts, errors, args.dry_run)
         else:
@@ -1276,7 +1231,8 @@ def main(argv=None) -> None:
                 continue
             sources_seen += 1
             result = _process_file_safe(
-                spec.src_root, spec.dest_root, spec.kind, args.force, args.dry_run, args.compress
+                spec.src_root, spec.dest_root, spec.kind, args.force, args.dry_run, args.compress,
+                archive_filter=archive_filter,
             )
             apply_result(result, spec.src_root, counts, errors, args.dry_run)
 

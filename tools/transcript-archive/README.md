@@ -433,15 +433,14 @@ but logs a distinct `WARN: stale ... left behind` line, and every
 subsequent run retries the cleanup unconditionally (independent of
 mtime-skip) until the stale duplicate is finally gone.
 
-**Corrupted `.gz` never wedges the guard.** The keep-larger comparison reads
-a `.gz`'s uncompressed size from its gzip ISIZE footer, but only after
-validating the file is actually a readable gzip stream (magic bytes plus a
-full decompress pass). A truncated or corrupted `.gz` — left by a
-non-atomic write interrupted mid-run (crash, `kill -9`, disk-full, a
-sync-client conflict copy) — fails that validation, so the guard treats its
-size as unknown and lets the correct new content overwrite it, instead of
-trusting garbage trailing bytes and refusing to ever re-archive that file
-without `--force`.
+**Memory use.** The archiver reads one record at a time and writes to a
+temporary file. Peak memory depends on the largest record. A single large
+image can still require several copies of its data during JSON processing.
+
+**Corrupt gzip files.** The archiver counts uncompressed bytes as it checks
+the existing gzip stream. This works even when the size in the footer
+wraps at 4 GiB. If validation fails, the next write can replace the
+corrupt copy.
 
 **Enabling on an existing install:** re-run `install.sh` with `--compress`
 (it re-registers the schedule with the flag baked in, and runs an

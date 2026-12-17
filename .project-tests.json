@@ -1,6 +1,10 @@
 {
   "name": "skill-issue",
   "suites": {
+    "transcript-archive": {
+      "command": ["python3", "-m", "unittest", "discover", "-s", "tools/transcript-archive"],
+      "platform": "linux"
+    },
     "herdr-anchors": {
       "command": [
         "python3",

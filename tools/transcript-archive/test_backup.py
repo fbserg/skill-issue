@@ -20,6 +20,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import tracemalloc
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
@@ -482,6 +483,41 @@ class TestCompress(unittest.TestCase):
     def tearDown(self):
         self._tmp.cleanup()
 
+    def test_compress_memory_does_not_scale_with_transcript_size(self):
+        src = self.tmp / "src.jsonl"
+        dest = self.tmp / "dest.jsonl"
+        record = json.dumps({"text": "a" * 8192}).encode() + b"\r\n"
+        with src.open("wb") as output:
+            for _ in range(1024):
+                output.write(record)
+        tracemalloc.start()
+        try:
+            self.assertEqual(backup.process_file(src, dest, "strip-codex", False, False, True), "added")
+            peak = tracemalloc.get_traced_memory()[1]
+        finally:
+            tracemalloc.stop()
+        self.assertLess(peak, src.stat().st_size // 2)
+        with gzip.open(self.tmp / "dest.jsonl.gz", "rb") as archived:
+            for _ in range(1024):
+                self.assertEqual(archived.readline(), record)
+            self.assertEqual(archived.read(), b"")
+
+    def test_filter_failure_leaves_archive_intact(self):
+        src = self.tmp / "src.jsonl"
+        src.write_bytes(b"one\ntwo\n")
+        dest = self.tmp / "dest.jsonl"
+        archived = self.tmp / "dest.jsonl.gz"
+        archived.write_bytes(gzip.compress(b"prior"))
+
+        def broken_filter(lines):
+            yield next(iter(lines))
+            raise ValueError("filter failed")
+
+        with self.assertRaisesRegex(ValueError, "filter failed"):
+            backup.process_file(src, dest, "raw", True, False, True, archive_filter=broken_filter)
+        self.assertEqual(gzip.decompress(archived.read_bytes()), b"prior")
+        self.assertEqual(list(self.tmp.glob("*.tmp")), [])
+
     def test_roundtrip_content_equality_vs_uncompressed(self):
         # Same source, one run uncompressed and one compressed: the gzip's
         # decompressed bytes must equal the uncompressed archive's bytes
@@ -507,9 +543,11 @@ class TestCompress(unittest.TestCase):
 
     def test_deterministic_recompression_byte_equality(self):
         data = json.dumps({"a": 1, "b": "x" * 5000}).encode() * 3
-        first = backup.gzip_compress_deterministic(data)
-        second = backup.gzip_compress_deterministic(data)
-        self.assertEqual(first, second)
+        src = self.tmp / "src.jsonl"
+        src.write_bytes(data)
+        for name in ("first", "second"):
+            backup.process_file(src, self.tmp / name, "raw", False, False, True)
+        self.assertEqual((self.tmp / "first.gz").read_bytes(), (self.tmp / "second.gz").read_bytes())
 
     def test_mtime_skip_on_gz_dest(self):
         src = self.tmp / "src.jsonl"
@@ -530,7 +568,7 @@ class TestCompress(unittest.TestCase):
         result3 = backup.process_file(src, dest, "raw", force=False, dry_run=False, compress=True)
         self.assertEqual(result3, "updated")
 
-    def test_keep_larger_via_isize_compressed_smaller_uncompressed_larger(self):
+    def test_keep_larger_compressed_smaller_uncompressed_larger(self):
         # Existing .gz holds a bigger uncompressed payload than the new
         # source, even though its compressed-on-disk size is small (highly
         # compressible repeated content) -- the guard must compare
@@ -541,7 +579,7 @@ class TestCompress(unittest.TestCase):
         gz_path.parent.mkdir(parents=True, exist_ok=True)
 
         big_repetitive = b"x" * 100000  # compresses tiny, but uncompressed size is huge
-        gz_path.write_bytes(backup.gzip_compress_deterministic(big_repetitive))
+        gz_path.write_bytes(gzip.compress(big_repetitive))
         self.assertLess(gz_path.stat().st_size, len(big_repetitive))  # sanity: compressed shrinks
         os.utime(gz_path, (1000, 1000))
 
@@ -554,7 +592,7 @@ class TestCompress(unittest.TestCase):
         with gzip.open(gz_path, "rb") as f:
             self.assertEqual(f.read(), big_repetitive)
 
-    def test_keep_larger_via_isize_compressed_larger_uncompressed_smaller(self):
+    def test_keep_larger_compressed_larger_uncompressed_smaller(self):
         # Inverse: existing .gz's on-disk (compressed) size is bigger than
         # the new source's raw byte length, but its *uncompressed* payload
         # is smaller -- so the guard must NOT kick in, and the write must
@@ -566,7 +604,7 @@ class TestCompress(unittest.TestCase):
 
         # High-entropy small payload compresses poorly (grows on disk).
         small_incompressible = os.urandom(200)
-        gz_path.write_bytes(backup.gzip_compress_deterministic(small_incompressible))
+        gz_path.write_bytes(gzip.compress(small_incompressible))
         os.utime(gz_path, (1000, 1000))
 
         new_content = b"z" * 5000  # bigger uncompressed than the existing payload
@@ -615,7 +653,7 @@ class TestCompress(unittest.TestCase):
         dest = self.tmp / "dest.jsonl"
         gz_path = dest.with_name(dest.name + ".gz")
         gz_path.parent.mkdir(parents=True, exist_ok=True)
-        gz_path.write_bytes(backup.gzip_compress_deterministic(b"old gz content\n"))
+        gz_path.write_bytes(gzip.compress(b"old gz content\n"))
         os.utime(gz_path, (1000, 1000))
 
         src.write_bytes(b"new plain content\n")
@@ -632,7 +670,7 @@ class TestCompress(unittest.TestCase):
         dest = self.tmp / "dest.jsonl"
         gz_path = dest.with_name(dest.name + ".gz")
         gz_path.parent.mkdir(parents=True, exist_ok=True)
-        gz_path.write_bytes(backup.gzip_compress_deterministic(b"x" * 1000))
+        gz_path.write_bytes(gzip.compress(b"x" * 1000))
         os.utime(gz_path, (5000, 5000))
 
         src.write_bytes(b"y" * 10)  # older AND smaller uncompressed
@@ -653,13 +691,12 @@ class TestCompress(unittest.TestCase):
         self.assertFalse(dest.exists())
         self.assertFalse(dest.with_name(dest.name + ".gz").exists())
 
-    def test_gzip_isize_matches_uncompressed_length(self):
+    def test_gzip_size_counts_all_members(self):
         with tempfile.TemporaryDirectory() as td:
             gz_path = Path(td) / "f.jsonl.gz"
             payload = b"abc" * 12345
-            gz_path.write_bytes(backup.gzip_compress_deterministic(payload))
-            self.assertEqual(backup.gzip_isize(gz_path), len(payload))
-            self.assertEqual(backup.existing_uncompressed_size(gz_path), len(payload))
+            gz_path.write_bytes(gzip.compress(payload) * 2)
+            self.assertEqual(backup.existing_uncompressed_size(gz_path), 2 * len(payload))
 
     def test_corrupt_gz_does_not_permanently_wedge_keep_larger_guard(self):
         # A truncated/corrupted .gz (e.g. left by a non-atomic write
@@ -710,7 +747,7 @@ class TestCompress(unittest.TestCase):
 
         src.write_bytes(b"content\n")
         os.utime(src, (1000, 1000))
-        gz_path.write_bytes(backup.gzip_compress_deterministic(b"content\n"))
+        gz_path.write_bytes(gzip.compress(b"content\n"))
         os.utime(gz_path, (1000, 1000))
         dest.write_bytes(b"content\n")  # stale leftover from an incomplete migration
         os.utime(dest, (1000, 1000))

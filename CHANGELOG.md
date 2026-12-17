@@ -4,6 +4,9 @@ All notable changes to this project will be documented here.
 
 ## Unreleased
 
+- Transcript backups now stream records through optional filters and gzip.
+  A failed filter leaves the prior archive intact.
+
 - `dot-shots.lua` waits until the Dot chat has been in front for 10 seconds
   before a shot.
 
