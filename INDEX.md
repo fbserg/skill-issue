@@ -67,6 +67,7 @@ Per-hook `settings.json` snippets and excluded personal plumbing: `hooks/claude/
 
 | Name | Path | TLDR |
 |---|---|---|
+| T3 guest auto-send | [tools/t3-guest-auto-send.mjs](tools/t3-guest-auto-send.mjs) | Count pending guest messages or opt in to automatic Send across all shares on one T3 server. |
 | Herdr tools | `tools/herdr/README.md` | Herdr category: six standalone tools, install instructions, focused tests, and local real-server checks. |
 | statusline | `tools/statusline/statusline.sh` | Claude Code status line: repo, branch, diff and trunk drift, model·effort, context bar calibrated to the real auto-compact trigger, prompt-cache timer, 5h/7d rate-limit bars with reset ETA and weekly pace delta. Per-account rate-limit cache. Not symlinked: point `statusLine.command` in settings.json at it. |
 | transcript-archive | `tools/transcript-archive/backup.py` | One-way, machine-namespaced, multi-machine archiver for Claude + Codex JSONL transcripts: JSON-aware image tombstoning (replaced the v1 base64 regex, which was corrupting thinking signatures/JWTs/PDFs), never clobbers a larger copy with a smaller one, optional gzip compression, atomic writes, an identity handshake guarding against machine-id collisions and unmounted/wrong destinations, symlinked source dirs followed (cycle-safe). Storage-agnostic — point it at any synced folder, git repo, or disk. `install.sh` for one-command setup (`tools/transcript-archive/install.sh <destination-dir>`; the former transcript-backup skill front-end was deleted as never-invoked). |
@@ -97,6 +98,7 @@ See [the category guide](tools/herdr/README.md) for installation scope and limit
 
 | File | TLDR |
 |---|---|
+| [T3 guest auto-send playbook](docs/t3-guest-auto-send.md) | Set up the watcher, verify delivery and restore manual Send after a T3 change. |
 | `docs/install.md` | Full install instructions with symlink commands for Claude, Codex, and hooks. |
 | `docs/launch-guard.md` | `scripts/launch-guard.sh`: refuses a second CLI-agent launch with the same prompt in the same checkout while the first still runs. |
 | `docs/publication-checklist.md` | Checklist for publishing new skills or hooks to this repo. |

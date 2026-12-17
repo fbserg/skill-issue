@@ -4,6 +4,8 @@ All notable changes to this project will be documented here.
 
 ## Unreleased
 
+- Added a [T3 Code guest auto-send playbook](docs/t3-guest-auto-send.md) and an opt-in watcher for active guest links.
+
 - Transcript backups now stream records through optional filters and gzip.
   A failed filter leaves the prior archive intact.
 

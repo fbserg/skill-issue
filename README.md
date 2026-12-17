@@ -64,6 +64,7 @@ Each skill assigns the issue to itself and delivers through a PR. None merges it
 
 ## Tools and hooks
 
+- [T3 Code guest auto-send](docs/t3-guest-auto-send.md) lets trusted guests prompt an agent without a click per message. The playbook covers setup, a delivery test and recovery after updates.
 - [Herdr tools](tools/herdr/README.md): project placeholders, agent state ages, undo for closed tabs, pane sharing, a Codex cache countdown and a quota display. Each package has its own instructions and tests.
 - [Transcript archive](tools/transcript-archive/README.md): keeps an off-machine copy of Claude Code and Codex transcripts after the CLIs prune them, and searches it.
 - [Statusline](tools/statusline/README.md): a Claude Code status line with branch, model, context, cache timer and rate limits.
