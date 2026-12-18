@@ -23,7 +23,7 @@ Primary audience: LLM agents. Use this file to locate skills, hooks, tools, and 
 | blitz | `skills/claude/blitz/SKILL.md` | Lightweight executor for ad-hoc lanes: parallel worktrees, no pipeline ceremony. |
 | deep-research | `skills/claude/deep-research/SKILL.md` | Opus-planned multi-source research with disconfirmation lens, GRADE evidence tiers, and a saturation loop. |
 | resolve-issue | `skills/claude/resolve-issue/SKILL.md` | One issue → review-ready PR in a worktree. Bounces an oversized issue to /split. Never merges. |
-| patchcue-resolve-issue | `skills/claude/patchcue-resolve-issue/SKILL.md` | PatchCue's headless Claude worker: reads the Codex `resolve-issue` protocol through `protocol.md` and posts the marked plan/outcome comments. Never merges. |
+| patchcue-resolve-issue | `skills/claude/patchcue-resolve-issue/SKILL.md` | Opus triages the issue, posts the plan, hands coding to Codex, checks the diff and posts the outcome. |
 | simplify-sweep | `skills/claude/simplify-sweep/SKILL.md` | Batch-clean a pushed commit range via headless Sonnet /simplify per area; orchestrator reviews and commits. |
 | worth | `skills/claude/worth/SKILL.md` | Judge whether a post, article, repo, or pasted text applies to your own rules and active projects. |
 

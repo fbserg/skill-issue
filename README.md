@@ -37,7 +37,7 @@ Written once in `skills/shared/`. All install for Claude and Codex. `split` and 
 | [`deep-research`](skills/claude/deep-research/SKILL.md) | Multi-source, fact-checked research report on the Workflow harness. |
 | [`simplify-sweep`](skills/claude/simplify-sweep/SKILL.md) | Cleans a pushed commit range area by area with headless `/simplify` runs, then reviews and commits. |
 | [`worth`](skills/claude/worth/SKILL.md) | Judges whether a post, article, repo or pasted text applies to your own rules and projects. |
-| [`patchcue-resolve-issue`](skills/claude/patchcue-resolve-issue/SKILL.md) | PatchCue's Claude worker, with the same plan and outcome comments as Codex `resolve-issue`. |
+| [`patchcue-resolve-issue`](skills/claude/patchcue-resolve-issue/SKILL.md) | Opus triages the issue, posts the plan, hands coding to Codex, checks the diff and posts the outcome. |
 
 ### Codex
 

@@ -1,6 +1,9 @@
 {
   "name": "skill-issue",
   "suites": {
+    "test": {
+      "command": ["uv", "run", "--no-project", "--with", "pytest", "python3", "-m", "pytest", "-q", "tests"]
+    },
     "transcript-archive": {
       "command": ["python3", "-m", "unittest", "discover", "-s", "tools/transcript-archive"],
       "platform": "linux"

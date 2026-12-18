@@ -63,3 +63,14 @@ def test_resolve_issue_skill_contains_each_protocol_rule_sentence() -> None:
         "Apply the Re-poll protocol (Hard Rules) before every push.",
     ):
         assert trigger in normalized_skill_text, f"resolve-issue is missing re-poll trigger: {trigger}"
+
+
+def test_patchcue_organizer_shares_the_protocol_and_hands_off_only_code() -> None:
+    directory = REPO_ROOT / "skills" / "claude" / "patchcue-resolve-issue"
+    assert (directory / "protocol.md").resolve() == RESOLVE_ISSUE_SKILL
+    skill = " ".join((directory / "SKILL.md").read_text().split())
+    assert skill.count("codex exec") == 1
+    assert "--model gpt-6.3-astra" in skill
+    assert "branch, plan, ACCEPTANCE" in skill
+    assert "no subagents" in skill
+    assert "post the marked outcome" in skill
