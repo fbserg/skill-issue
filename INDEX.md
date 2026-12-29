@@ -8,6 +8,7 @@ Primary audience: LLM agents. Use this file to locate skills, hooks, tools, and 
 - `skills/claude/` — skills installed into `~/.claude/skills/`
 - `skills/shared/` — skills symlinked into `~/.claude/skills/` and `~/.codex/skills/`; `split` and `dot-screenshots` also into `~/.gemini/config/skills/`
 - `agents/` — named subagent types with pinned model/effort, installed into `~/.claude/agents/`
+- `hooks/t3-orchestrator/` — opt-in T3 Code hooks for Codex and Antigravity
 - `hooks/claude/` — standalone Claude Code hooks (not a mirror of the live set)
 - `scripts/` — repo maintenance scripts
 - `docs/` — install guide, publication checklist, delegation notes
@@ -50,7 +51,13 @@ Primary audience: LLM agents. Use this file to locate skills, hooks, tools, and 
 
 ---
 
-## Hooks (`hooks/claude/`)
+## Hooks
+
+### T3 Code orchestrator
+
+[Install and verify](hooks/t3-orchestrator/README.md) the [shared hook](hooks/t3-orchestrator/orchestrator.py) and [coordinator prompt](hooks/t3-orchestrator/prompt.md) for Codex and Antigravity. The [installer](hooks/t3-orchestrator/install.py) can print, merge or remove the registrations. Use `orchestrator on`, `orchestrator status` and `orchestrator off` per thread.
+
+### Claude Code
 
 Standalone hooks. They started as copies of the live set and are not synced.
 

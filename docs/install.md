@@ -11,6 +11,7 @@
 
 ### Optional
 
+- [T3 Code orchestrator](../hooks/t3-orchestrator/README.md) has its own installer for Codex and Antigravity. The skill installer leaves hook files alone.
 - **`advisorModel` setting** — set in Claude Code's `settings.json` to enable `advisor()` calls in `dispatch.md`. Without it, a subagent is dispatched for second opinions instead.
 
 ## Install

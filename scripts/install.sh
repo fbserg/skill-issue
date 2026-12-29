@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 # install.sh — symlink skill-issue skills and tools into the right runtime dirs.
 # Idempotent: safe to re-run after pulling new skills.
-# Does NOT install hooks — those require settings.json edits.
-# See hooks/claude/README.md for hook wiring instructions.
+# Hooks are opt-in. Each hooks/ directory has its own setup instructions.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -107,4 +106,4 @@ fi
 echo ""
 
 echo "Done. Verify with: python3 ${REPO_ROOT}/scripts/check-install.py"
-echo "To install hooks, see: ${REPO_ROOT}/hooks/claude/README.md"
+echo "Optional hooks: ${REPO_ROOT}/hooks/claude/README.md and ${REPO_ROOT}/hooks/t3-orchestrator/README.md"

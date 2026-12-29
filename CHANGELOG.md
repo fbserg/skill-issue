@@ -4,6 +4,8 @@ All notable changes to this project will be documented here.
 
 ## Unreleased
 
+- Added [T3 Code orchestrator hooks](hooks/t3-orchestrator/README.md) for Codex and Antigravity, with an editable prompt and per-thread worker status.
+
 - PatchCue now uses Opus to plan and verify each fix. Codex implements the plan in the same worktree.
 
 - Added a [T3 Code guest auto-send playbook](docs/t3-guest-auto-send.md) and an opt-in watcher for active guest links.
