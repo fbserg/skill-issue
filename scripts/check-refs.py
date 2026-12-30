@@ -37,8 +37,7 @@ KNOWN_TOOLS = {
 # typos with a less specific message).
 BANNED_TOOLS = {
     "TaskOutput": "deprecated — unavailable to subagents; use `claude agents "
-                   "--json` + Read on the pulse/output file instead (see "
-                   "docs/lane-watchdog.md)",
+                   "--json` + Read on the output file instead",
     "TaskCreate": "not part of this repo's tool surface",
     "TaskGet": "not part of this repo's tool surface",
     "TaskList": "not part of this repo's tool surface",
@@ -64,7 +63,7 @@ BUILTIN_SLASH_COMMANDS = {"config", "simplify", "help", "clear"}
 # ~/.claude/commands/*.md files, not skill-issue skills) and so can't be
 # checked against a local SKILL.md. Documented here instead of silently
 # allowlisted so the exception is visible.
-EXTERNAL_COMMANDS = {"codex-go", "grill-me", "dailyreport"}  # ~/.claude/commands/codex-go.md and the grill-me plugin skill, both unversioned here, and micro1 Dot's report command
+EXTERNAL_COMMANDS = {"codex-go", "dailyreport"}  # ~/.claude/commands/codex-go.md, unversioned here, and micro1 Dot's report command
 
 
 def scan_files() -> list[Path]:

@@ -16,7 +16,7 @@ INSTALL_SH = REPO_ROOT / "scripts" / "install.sh"
 CHECK_INSTALL_PY = REPO_ROOT / "scripts" / "check-install.py"
 
 AGENT_NAMES = tuple(sorted(path.name for path in (REPO_ROOT / "agents").glob("*.md")))
-SHARED_SKILL_NAMES = ("dot-screenshots", "herdr-share", "split", "zero")
+SHARED_SKILL_NAMES = ("dot-screenshots", "herdr-share", "zero")
 
 
 def _run(command: list[str], home: Path) -> subprocess.CompletedProcess:
@@ -51,7 +51,7 @@ def test_fresh_install_links_everything_and_rerun_is_idempotent(temp_home: Path)
     } | {
         temp_home / runtime / "skills" / name: REPO_ROOT / "skills" / "shared" / name
         for runtime in (".codex", ".gemini/config")
-        for name in ("split", "dot-screenshots")
+        for name in ("dot-screenshots",)
     }
     for link, target in expected_links.items():
         assert link.is_symlink() and link.resolve() == target.resolve(), link

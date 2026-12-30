@@ -14,6 +14,5 @@ Before you commit, run:
 ```bash
 python3 scripts/check-links.py
 python3 scripts/check-refs.py
-python3 scripts/generate-codex-skills.py --check
 python3 -m pytest -q tests
 ```

@@ -24,11 +24,10 @@ rulings that built and later removed the items below were dropped. Restore any
 of them from git history only when a reopen condition below or a new need
 demands it.
 
-- `epic-run`, `epic-plan` and `SCHEMA.md`: replaced by `split`.
+- `epic-run`, `epic-plan` and `SCHEMA.md`.
 - The `resolve-issue` `--full` pipeline, its Codex builder lane, review panels
   and self-sizing tiers: replaced by the short brief.
-- Claude `/issue`, `/issue` batch mode and the `lane` agent: `/resolve-issue`
-  and `/blitz` cover them.
+- Claude `issue`, its batch mode and the `lane` agent.
 - `usage-review` and the Codex `ww` skill.
 - `deprecated/`, `tools/secrets`, `tools/gmail-tools`, the unwired hooks, and
   the Codex skills with no use in 90 days.
@@ -40,21 +39,6 @@ do better with the brief.
 
 **Reopen when:** a deleted item's failure mode recurs twice on comparable work.
 Re-add the specific missing piece, never the whole old machinery.
-
-## 2026-12-07 — split replaces epic-plan
-
-**Decision:** One shared `split` skill, installed for Claude, Codex and
-Antigravity, breaks work too big for one session into a tracker with native
-GitHub sub-issues. It stops before any code. Each sub-issue fits one fresh
-context and owns files no sibling touches, so the lanes run in parallel.
-
-**Evidence:** An epic filed from a plain conversation, without the old skill,
-had 8 children with waves and file-conflict notes and closed in about 2.5
-hours. `epic-plan` had no use after 2026-11-03. `gh` 2.102 creates sub-issues
-and blocking links natively.
-
-**Reopen when:** split work shows duplicated issues, lanes that collide on
-files, or missed scope.
 
 ## 2026-11-04 — Zero resolves drafts and preserves parked work
 
@@ -76,7 +60,7 @@ deferral state.
 text, comment re-poll, draft until mergeable, never merge. The Codex version
 also carries the PatchCue protocol v1 text verbatim.
 
-**Reopen when:** PatchCue runs or `/resolve-issue` PRs ship regressions that a
+**Reopen when:** PatchCue runs or `resolve-issue` PRs ship regressions that a
 discriminating test would have caught.
 
 ## 2026-10-22 — Reusable Herdr tools live in skill-issue
@@ -124,15 +108,6 @@ prose-only rule.
 
 **Reopen when:** a subagent-launched Codex lane beats reporting up, meaning the
 subagent could not make the edit and the round trip cost more than the lane.
-
-## 2026-07-16 — Codex front doors are sanctioned
-
-**Decision:** `skills/codex/{blitz,issue,resolve-issue}` stay live. They drive
-Codex CLI directly, outside Claude Code. Rules about the Claude-run pipeline do
-not forbid a human choosing a Codex-native run.
-
-**Reopen when:** a Codex-run PR ships a defect a Claude review would have
-caught, or the Codex skills go unused for 8+ weeks.
 
 ## 2026-07-06 — Review agents default to Sonnet
 

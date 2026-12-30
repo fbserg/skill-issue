@@ -2,7 +2,6 @@
 """Verify the local skill-issue install is not split across checkouts."""
 from __future__ import annotations
 
-import re
 import subprocess
 import sys
 from pathlib import Path
@@ -19,9 +18,9 @@ CODEX_SKILLS = skill_names("codex")
 CLAUDE_SKILLS = skill_names("claude")
 SHARED_SKILLS = skill_names("shared")
 # install.sh links only these shared skills into Codex.
-CODEX_SHARED_SKILLS = ("zero", "herdr-share", "split", "dot-screenshots")
+CODEX_SHARED_SKILLS = ("zero", "herdr-share", "dot-screenshots")
 # install.sh links only these shared skills into Antigravity.
-ANTIGRAVITY_SHARED_SKILLS = ("split", "dot-screenshots")
+ANTIGRAVITY_SHARED_SKILLS = ("dot-screenshots",)
 
 # Delegate agent definitions symlinked into ~/.claude/agents/.
 AGENTS = tuple(sorted(path.name for path in (REPO_ROOT / "agents").glob("*.md")))
@@ -67,19 +66,6 @@ def check_link(link: Path, expected: Path) -> None:
         fail(f"{link} target does not exist: {resolved}")
 
 
-def check_codex_skill_parity() -> None:
-    result = subprocess.run(
-        [sys.executable, str(REPO_ROOT / "scripts" / "generate-codex-skills.py"), "--check"],
-        cwd=REPO_ROOT,
-        capture_output=True,
-        text=True,
-    )
-    if result.returncode != 0:
-        print(result.stdout, end="")
-        fail(f"Codex skill gate content is stale:\n{result.stderr}")
-    print(result.stdout, end="")
-
-
 def check_refs() -> None:
     result = subprocess.run(
         [sys.executable, str(REPO_ROOT / "scripts" / "check-refs.py")],
@@ -93,9 +79,6 @@ def check_refs() -> None:
     print(result.stdout, end="")
 
 
-GUARD_MARKER_RE = re.compile(r"^[ \t]*([A-Za-z_][A-Za-z0-9_]*_RE)=", re.MULTILINE)
-
-
 def main() -> int:
     for link, expected in EXPECTED_LINKS.items():
         if link.parent.is_symlink():
@@ -103,7 +86,6 @@ def main() -> int:
             continue
         check_link(link, expected)
 
-    check_codex_skill_parity()
     check_refs()
 
     print(f"OK skill-issue install: {REPO_ROOT}")

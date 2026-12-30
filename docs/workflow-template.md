@@ -1,7 +1,7 @@
 # Workflow script template
 
 Copy-paste starting point for a new `Workflow` script. Matches the real
-harness idioms used in `skills/claude/deep-research/workflow.js`: top-level
+harness idioms: top-level
 `export const meta`, `phase()`, `await agent(prompt, opts)`,
 `await parallel([...])`, `await pipeline(...)`, `log()`, `budget`. No
 `Date.now`/`Math.random` (non-deterministic across replays), no filesystem
@@ -41,8 +41,7 @@ fix, not just the rule.
 5. **No polling from the caller.** Workflow scripts themselves don't poll,
    but one transcript made 13,144 `wait_agent` calls at 30s anyway by
    looping on the *caller* side. Run the Workflow in the background and rely
-   on the completion notification, or a `Monitor` per
-   `docs/lane-watchdog.md` — never a `TaskOutput`-style wait loop.
+   on the completion notification, or a `Monitor` — never a `TaskOutput`-style wait loop.
 
 **Structured output:** pass `schema` on `agent()` calls that need a shape
 (`PROBE_SCHEMA` / `ITEM_SCHEMA` below) with a `required` array — schemas

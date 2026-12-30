@@ -4,6 +4,11 @@ All notable changes to this project will be documented here.
 
 ## Unreleased
 
+- Removed `issue`, `split`, `blitz`, `adversary`, `adversarial-review`,
+  `deep-research`, `simplify-sweep`, Claude `resolve-issue`, the lane watchdog
+  doc and the Codex gate generator. `install.sh` now removes links to skills
+  the repo no longer ships.
+
 - Added [T3 Code orchestrator hooks](hooks/t3-orchestrator/README.md) for Codex and Antigravity, with an editable prompt and per-thread worker status.
 
 - PatchCue now uses Opus to plan and verify each fix. Codex implements the plan in the same worktree.

@@ -4,7 +4,7 @@ about: Something isn't working right
 labels: bug
 ---
 
-**Skill or tool:** (e.g. `blitz`, `resolve-issue`, `zero`)
+**Skill or tool:** (e.g. `zero`, `worth`)
 
 **What happened:**
 

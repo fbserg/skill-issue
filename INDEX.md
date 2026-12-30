@@ -6,7 +6,7 @@ Primary audience: LLM agents. Use this file to locate skills, hooks, tools, and 
 
 - `skills/codex/` — skills installed into `~/.codex/skills/`
 - `skills/claude/` — skills installed into `~/.claude/skills/`
-- `skills/shared/` — skills symlinked into `~/.claude/skills/` and `~/.codex/skills/`; `split` and `dot-screenshots` also into `~/.gemini/config/skills/`
+- `skills/shared/` — skills symlinked into `~/.claude/skills/` and `~/.codex/skills/`; `dot-screenshots` also into `~/.gemini/config/skills/`
 - `agents/` — named subagent types with pinned model/effort, installed into `~/.claude/agents/`
 - `hooks/t3-orchestrator/` — opt-in T3 Code hooks for Codex and Antigravity
 - `hooks/claude/` — standalone Claude Code hooks (not a mirror of the live set)
@@ -20,12 +20,7 @@ Primary audience: LLM agents. Use this file to locate skills, hooks, tools, and 
 
 | Name | Path | TLDR |
 |---|---|---|
-| adversary | `skills/claude/adversary/SKILL.md` | Cross-model adversarial review: sends a plan or diff to Codex (GPT) for a red-team pass before committing. |
-| blitz | `skills/claude/blitz/SKILL.md` | Lightweight executor for ad-hoc lanes: parallel worktrees, no pipeline ceremony. |
-| deep-research | `skills/claude/deep-research/SKILL.md` | Opus-planned multi-source research with disconfirmation lens, GRADE evidence tiers, and a saturation loop. |
-| resolve-issue | `skills/claude/resolve-issue/SKILL.md` | One issue → review-ready PR in a worktree. Bounces an oversized issue to /split. Never merges. |
 | patchcue-resolve-issue | `skills/claude/patchcue-resolve-issue/SKILL.md` | Opus triages the issue, posts the plan, hands coding to Codex, checks the diff and posts the outcome. |
-| simplify-sweep | `skills/claude/simplify-sweep/SKILL.md` | Batch-clean a pushed commit range via headless Sonnet /simplify per area; orchestrator reviews and commits. |
 | worth | `skills/claude/worth/SKILL.md` | Judge whether a post, article, repo, or pasted text applies to your own rules and active projects. |
 
 ---
@@ -34,19 +29,15 @@ Primary audience: LLM agents. Use this file to locate skills, hooks, tools, and 
 
 | Name | Path | TLDR |
 |---|---|---|
-| adversarial-review | `skills/codex/adversarial-review/SKILL.md` | Read-only adversarial review of a plan or diff before risky work lands. |
-| blitz | `skills/codex/blitz/SKILL.md` | Fast execution of ad-hoc lanes in parallel worktrees. |
-| issue | `skills/codex/issue/SKILL.md` | Front door for GitHub issue work; scope ideas or route issue numbers to resolve-issue. |
-| resolve-issue | `skills/codex/resolve-issue/SKILL.md` | One GitHub issue to review-ready PR, solo in an isolated worktree. Never merges. |
+| resolve-issue | `skills/codex/resolve-issue/SKILL.md` | PatchCue's Codex worker: one GitHub issue to a review-ready PR in an isolated worktree. Never merges. |
 
 ---
 
-## Shared skills (`skills/shared/`) — installed for Claude and Codex; `split` and `dot-screenshots` also for Antigravity
+## Shared skills (`skills/shared/`) — installed for Claude and Codex; `dot-screenshots` also for Antigravity
 
 | Name | Path | TLDR |
 |---|---|---|
 | zero | `skills/shared/zero/SKILL.md` | Destructive repo reset: checkpoint, merge all branches/worktrees into main, push. Read before use. |
-| split | `skills/shared/split/SKILL.md` | Investigates a big task and files it as parallel sub-issues. Writes no code. |
 | dot-screenshots | `skills/shared/dot-screenshots/SKILL.md` | Hammerspoon captures micro1 Dot activity screenshots. The skill removes shots the daily report would reject and trims to Dot's count. |
 
 ---

@@ -18,11 +18,10 @@ The installer symlinks each skill into `~/.claude/skills`, `~/.codex/skills` and
 
 ### Shared
 
-Written once in `skills/shared/`. All install for Claude and Codex. `split` and `dot-screenshots` also install for Antigravity.
+Written once in `skills/shared/`. All install for Claude and Codex. `dot-screenshots` also installs for Antigravity.
 
 | Skill | What it does |
 |---|---|
-| [`split`](skills/shared/split/SKILL.md) | Breaks a big task into GitHub sub-issues, one fresh context and one disjoint file set each. Writes no code. |
 | [`zero`](skills/shared/zero/SKILL.md) | Integrates active work and draft PRs, preserves parked work, cleans merged branches and worktrees, pushes. Destructive by design. |
 | [`herdr-share`](skills/shared/herdr-share/SKILL.md) | Shares the current Herdr pane through a temporary browser link. |
 | [`dot-screenshots`](skills/shared/dot-screenshots/SKILL.md) | Takes micro1 Dot activity screenshots while you work, then removes the ones the daily report would reject. |
@@ -31,11 +30,6 @@ Written once in `skills/shared/`. All install for Claude and Codex. `split` and 
 
 | Skill | What it does |
 |---|---|
-| [`resolve-issue`](skills/claude/resolve-issue/SKILL.md) | One issue to a review-ready PR in a worktree. Never merges. Sends an oversized issue to `split`. |
-| [`blitz`](skills/claude/blitz/SKILL.md) | Runs a batch of lanes, filed issues or ad hoc, in parallel worktrees. |
-| [`adversary`](skills/claude/adversary/SKILL.md) | Sends a plan or diff to Codex for a red-team pass before you commit. |
-| [`deep-research`](skills/claude/deep-research/SKILL.md) | Multi-source, fact-checked research report on the Workflow harness. |
-| [`simplify-sweep`](skills/claude/simplify-sweep/SKILL.md) | Cleans a pushed commit range area by area with headless `/simplify` runs, then reviews and commits. |
 | [`worth`](skills/claude/worth/SKILL.md) | Judges whether a post, article, repo or pasted text applies to your own rules and projects. |
 | [`patchcue-resolve-issue`](skills/claude/patchcue-resolve-issue/SKILL.md) | Opus triages the issue, posts the plan, hands coding to Codex, checks the diff and posts the outcome. |
 
@@ -45,22 +39,7 @@ Codex versions keep their own tool names and assumptions.
 
 | Skill | What it does |
 |---|---|
-| [`resolve-issue`](skills/codex/resolve-issue/SKILL.md) | One issue to a review-ready PR in an isolated worktree. Never merges. |
-| [`issue`](skills/codex/issue/SKILL.md) | Front door for issue work. Scopes an idea or routes an issue number to `resolve-issue`. |
-| [`blitz`](skills/codex/blitz/SKILL.md) | Runs ad-hoc lanes in parallel worktrees. |
-| [`adversarial-review`](skills/codex/adversarial-review/SKILL.md) | Read-only red-team pass over a plan or diff. |
-
-## Which skill for an issue
-
-| You have | Use |
-|---|---|
-| An issue number | `/resolve-issue <N>` |
-| An idea with no issue yet | Ask the agent to file it, then `/resolve-issue <N>` |
-| Several issues | `/blitz 42 43 44` |
-| Lanes with nothing filed | `/blitz` |
-| Work too big for one session | `/split <topic>`, then `/blitz` on the sub-issues |
-
-Each skill assigns the issue to itself and delivers through a PR. None merges its own PR.
+| [`resolve-issue`](skills/codex/resolve-issue/SKILL.md) | PatchCue's Codex worker. One issue to a review-ready PR in an isolated worktree. Never merges. |
 
 ## Tools and hooks
 

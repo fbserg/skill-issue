@@ -18,6 +18,18 @@ mkdir -p \
   "${HOME}/.gemini/config/skills" \
   "${HOME}/.local/bin"
 
+# ── Retired skills ───────────────────────────────────────────────────────────
+# Remove links this repo made to skills it no longer ships. Real directories and
+# links to anywhere else stay.
+for dir in "${HOME}/.claude/skills" "${HOME}/.codex/skills" "${HOME}/.gemini/config/skills"; do
+  is_external_dir "$dir" && continue
+  for link in "$dir"/*; do
+    [[ -L "$link" && ! -e "$link" && "$(readlink "$link")" == "${REPO_ROOT}/skills/"* ]] || continue
+    rm "$link"
+    echo "Removed retired ${link}"
+  done
+done
+
 # ── Claude-only skills ────────────────────────────────────────────────────────
 echo "Claude skills:"
 if is_external_dir "${HOME}/.claude/skills"; then
@@ -39,9 +51,6 @@ echo "Codex skills:"
 if is_external_dir "${HOME}/.codex/skills"; then
   echo "  ~/.codex/skills is a symlink (externally managed) — skipping."
 else
-  # Retired in favor of blitz. Remove only the old symlink; preserve any real
-  # user-owned directory or file at this path.
-  [[ -L "${HOME}/.codex/skills/issue-wave" ]] && rm "${HOME}/.codex/skills/issue-wave"
   for skill_dir in "${REPO_ROOT}/skills/codex"/*/; do
     [[ -d "$skill_dir" ]] || continue
     [[ -f "${skill_dir}SKILL.md" ]] || continue
@@ -56,7 +65,7 @@ echo ""
 
 echo "Shared Codex skills:"
 if ! is_external_dir "${HOME}/.codex/skills"; then
-  for name in zero herdr-share split dot-screenshots; do
+  for name in zero herdr-share dot-screenshots; do
     ln -sfn "${REPO_ROOT}/skills/shared/${name}" "${HOME}/.codex/skills/${name}"
     echo "  ~/.codex/skills/${name} -> ${REPO_ROOT}/skills/shared/${name}"
   done
@@ -64,7 +73,7 @@ fi
 
 # ── Antigravity skills ───────────────────────────────────────────────────────
 echo "Shared Antigravity skills:"
-for name in split dot-screenshots; do
+for name in dot-screenshots; do
   ln -sfn "${REPO_ROOT}/skills/shared/${name}" "${HOME}/.gemini/config/skills/${name}"
   echo "  ~/.gemini/config/skills/${name} -> ${REPO_ROOT}/skills/shared/${name}"
 done
