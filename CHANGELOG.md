@@ -4,6 +4,8 @@ All notable changes to this project will be documented here.
 
 ## Unreleased
 
+- Removed `scripts/launch-guard.sh`, its doc and its tests. Nothing calls it.
+
 - Removed `issue`, `split`, `blitz`, `adversary`, `adversarial-review`,
   `deep-research`, `simplify-sweep`, Claude `resolve-issue`, the lane watchdog
   doc and the Codex gate generator. `install.sh` now removes links to skills

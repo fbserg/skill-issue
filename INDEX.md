@@ -98,7 +98,6 @@ See [the category guide](tools/herdr/README.md) for installation scope and limit
 |---|---|
 | [T3 guest auto-send playbook](docs/t3-guest-auto-send.md) | Set up the watcher, verify delivery and restore manual Send after a T3 change. |
 | `docs/install.md` | Full install instructions with symlink commands for Claude, Codex, and hooks. |
-| `docs/launch-guard.md` | `scripts/launch-guard.sh`: refuses a second CLI-agent launch with the same prompt in the same checkout while the first still runs. |
 | `docs/publication-checklist.md` | Checklist for publishing new skills or hooks to this repo. |
 | `docs/subagent-model-effort.md` | How to pin model AND effort for subagents via named agent types — built-ins inherit session effort; `model:` alone is not enough. Ships with `agents/`. |
 | `docs/workflow-template.md` | Copy-paste `Workflow` script template: `agentType`-pinning helper, capability pre-check before fan-out, rate-limit fallback (consecutive-null stop, no retry loop), named zero-output wave summary, `schema` example. |

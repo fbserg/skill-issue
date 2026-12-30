@@ -63,7 +63,7 @@ BUILTIN_SLASH_COMMANDS = {"config", "simplify", "help", "clear"}
 # ~/.claude/commands/*.md files, not skill-issue skills) and so can't be
 # checked against a local SKILL.md. Documented here instead of silently
 # allowlisted so the exception is visible.
-EXTERNAL_COMMANDS = {"codex-go", "dailyreport"}  # ~/.claude/commands/codex-go.md, unversioned here, and micro1 Dot's report command
+EXTERNAL_COMMANDS = {"dailyreport"}  # micro1 Dot's report command
 
 
 def scan_files() -> list[Path]:
